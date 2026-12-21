@@ -17,7 +17,7 @@ h1{font-size:35px;letter-spacing:-1.8px;line-height:1.08;margin:9px 0 7px;font-w
 .addrow{display:flex;gap:8px;margin-top:16px}.field{width:100%;min-width:0;background:#111;border:1px solid #252525;border-radius:10px;padding:12px 13px;color:#eee;outline:none}.field:focus{border-color:#666}.add{border:1px solid #eee;background:#eee;color:#111;border-radius:10px;padding:0 17px;font-weight:650}
 .card{background:var(--panel);border:1px solid #202020;border-radius:15px;padding:17px;margin-top:12px}.journalbox{width:100%;min-height:170px;resize:vertical;background:transparent;border:0;color:#eee;outline:0;font-size:14px;line-height:1.6}.save{background:#eee;color:#111;border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:650}.entry{padding:15px 0;border-bottom:1px solid #222}.entrydate{font-size:10px;color:#777;letter-spacing:1px;margin-bottom:6px}.entrytext{font-size:13px;white-space:pre-wrap;color:#ccc}
 .goal{padding:16px 0;border-bottom:1px solid #222}.goalhead{display:flex;justify-content:space-between;gap:12px;font-size:14px}.goalbar{height:3px;background:#292929;margin-top:12px;border-radius:4px;overflow:hidden}.goalbar i{display:block;height:100%;background:#eee}.goalactions{display:flex;justify-content:space-between;align-items:center;margin-top:9px}.smallbtn{background:none;border:1px solid #333;color:#aaa;border-radius:7px;padding:5px 9px;font-size:11px}
-nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,9,.94);backdrop-filter:blur(18px);border-top:1px solid #202020;display:flex;justify-content:center;z-index:5}.navinner{width:min(100%,620px);display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.tab{border:0;background:none;color:#666;padding:8px 3px;font-size:10px;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:5px}.tab .ico{font-size:17px;line-height:1}.tab.active{color:#f4f4f4}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,9,.94);backdrop-filter:blur(18px);border-top:1px solid #202020;display:flex;justify-content:center;z-index:5}.navinner{width:min(100%,620px);display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.tab{border:0;background:none;color:#666;padding:8px 3px;font-size:10px;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:5px}.tab .ico{font-size:17px;line-height:1}.tab.active{color:#f4f4f4}
 .view{display:none}.view.active{display:block}.quiet{color:#777;font-size:12px;margin-top:14px}
 .commandgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
 .metric{background:#111;border:1px solid #222;border-radius:13px;padding:14px}
@@ -63,6 +63,15 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(saf
 <p class="quiet">Progress is updated manually. No imaginary productivity metrics.</p>
 <div class="sectiontop"><h2>Your data</h2><span class="count">BACKUP</span></div><div class="card"><p class="sub">Safari and the Home Screen app keep separate data on iPhone. Export here, then import the file in the other version to copy your MAX data.</p><div class="dataactions"><button id="exportData">Export backup</button><button id="importTrigger">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="notice">Keep a backup somewhere safe. Importing replaces the data in the version you are currently using.</p></div>
 </section>
+<section class="view" id="battle">
+<div class="eyebrow">MAX RANKED · SEASON 01</div><h1>Battle Mode.</h1><p class="sub">Turn real-world progress into rank. No shortcuts.</p>
+<div class="card" style="margin-top:22px"><div class="eyebrow">CURRENT RANK</div><div style="display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:8px"><div><div id="battleRank" style="font-size:30px;font-weight:700;letter-spacing:-1px">ROOKIE</div><div id="battleNext" class="quiet" style="margin:3px 0 0">Your climb starts here.</div></div><div style="font-size:12px;color:#aaa" id="battleTotal">0 XP</div></div><div class="xpbar" style="margin-top:16px"><i id="rankFill" style="width:0%"></i></div><div class="xpcaption"><span id="rankFloor">0 XP</span><span id="rankCeiling">250 XP</span></div></div>
+<div class="commandgrid"><div class="metric"><strong id="battleDone">0</strong><span>Challenges cleared today</span></div><div class="metric"><strong id="battleStreak">0</strong><span>Season XP</span></div></div>
+<div class="sectiontop"><h2>Daily challenges</h2><span class="count" id="challengeDate">TODAY</span></div><div id="challengeList"></div>
+<div class="sectiontop"><h2>Global leaderboard</h2><span class="count">GLOBAL</span></div><div class="card"><div style="font-size:14px;font-weight:600">Global rankings are not live yet.</div><p class="notice">Real worldwide competition needs secure player accounts, an online database, fair-score validation and safety controls. MAX currently stores progress on this device, so it will not invent players or display pretend rankings. Your personal rank and challenges work now.</p></div>
+<div class="sectiontop"><h2>Rank ladder</h2><span class="count">SEASON 01</span></div><div id="rankLadder"></div>
+<p class="notice">MAX rewards completed actions, not time spent in the app. Your XP and rank do not reset when a season changes.</p>
+</section>
 </main></div>
 <nav><div class="navinner">
 <button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
@@ -70,6 +79,7 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(saf
 <button class="tab" data-view="habits"><span class="ico">◷</span>Habits</button>
 <button class="tab" data-view="journal"><span class="ico">✎</span>Journal</button>
 <button class="tab" data-view="goals"><span class="ico">◎</span>Goals</button>
+<button class="tab" data-view="battle"><span class="ico">✦</span>Battle</button>
 </div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id),key='max_personal_v1';
@@ -94,6 +104,26 @@ document.querySelectorAll('[data-hdelete]').forEach(b=>b.onclick=()=>{state.habi
 $('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
 $('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
 document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
+renderBattle();
+}
+const RANKS=[['ROOKIE',0],['CONTENDER',250],['CHALLENGER',600],['ELITE',1200],['CHAMPION',2000],['MASTER',3500],['LEGEND',5500],['UNREAL',8000]];
+function renderBattle(){
+ const xp=Number(state.xp)||0;let idx=0;for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][1])idx=i}
+ const current=RANKS[idx],next=RANKS[idx+1];$('battleRank').textContent=current[0];$('battleTotal').textContent=xp+' XP';
+ $('battleNext').textContent=next?((next[1]-xp)+' XP to '+next[0]):'Top rank reached. Keep building.';
+ $('rankFloor').textContent=current[1]+' XP';$('rankCeiling').textContent=next?next[1]+' XP':'MAX RANK';
+ $('rankFill').style.width=next?Math.max(0,Math.min(100,(xp-current[1])/(next[1]-current[1])*100))+'%':'100%';
+ const today=todayKey(),tasks=state.tasks.filter(t=>t.date===today),done=tasks.filter(t=>t.done).length;
+ const priorityDone=tasks.some(t=>t.priority&&t.done);
+ const habitsDone=state.habits.reduce((n,h)=>n+(h.checks&&h.checks[today]?1:0),0);
+ const journalDone=state.entries.some(e=>String(e.date||'').includes(new Date().toLocaleDateString(undefined,{dateStyle:'medium'})));
+ const challenges=[{id:'three_tasks',name:'Warm-up complete',desc:'Finish 3 tasks today.',ok:done>=3},{id:'priority',name:'Main objective',desc:'Complete a starred priority.',ok:priorityDone},{id:'two_habits',name:'Consistency check',desc:'Complete 2 habits today.',ok:habitsDone>=2},{id:'journal',name:'Clear the head',desc:'Save a journal entry today.',ok:journalDone}];
+ if(!state.challengeClaims||typeof state.challengeClaims!=='object')state.challengeClaims={};
+ let cleared=0;
+ $('challengeList').innerHTML=challenges.map(c=>{const key=today+':'+c.id,claimed=!!state.challengeClaims[key];if(c.ok&&!claimed){state.challengeClaims[key]=true;awardXP(25);showToast('+25 XP · Challenge cleared');}const complete=c.ok||claimed;if(complete)cleared++;return '<div class="card" style="display:flex;align-items:center;gap:12px"><div style="width:25px;height:25px;border:1px solid '+(complete?'#eee':'#444')+';border-radius:50%;display:grid;place-items:center;color:'+(complete?'#111':'#777')+';background:'+(complete?'#eee':'transparent')+';flex:none">'+(complete?'✓':'·')+'</div><div style="flex:1"><div style="font-size:13px;font-weight:600">'+c.name+'</div><div class="notice" style="margin-top:2px">'+c.desc+'</div></div><div style="font-size:11px;color:'+(complete?'#eee':'#888')+'">'+(claimed?'CLEARED':c.ok?'DONE':'+25 XP')+'</div></div>'}).join('');
+ $('battleDone').textContent=cleared+'/4';$('battleStreak').textContent=xp;$('challengeDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase();
+ $('rankLadder').innerHTML=RANKS.map((r,i)=>'<div class="priority" style="color:'+(i===idx?'#eee':'#888')+'"><span style="width:24px;color:#666">0'+(i+1)+'</span><span style="flex:1;font-weight:'+(i===idx?'700':'400')+'">'+r[0]+'</span><span>'+r[1].toLocaleString()+' XP</span>'+(i===idx?'<span style="font-size:9px;border:1px solid #555;border-radius:5px;padding:3px 6px">YOU</span>':'')+'</div>').join('');
+ persist();
 }
 $('todayAdd').onclick=()=>{addTask($('todayInput').value);$('todayInput').value=''};$('todayInput').onkeydown=e=>{if(e.key==='Enter')$('todayAdd').click()};
 $('taskAdd').onclick=()=>{addTask($('taskInput').value);$('taskInput').value=''};$('taskInput').onkeydown=e=>{if(e.key==='Enter')$('taskAdd').click()};
