@@ -458,6 +458,75 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
  .navinner{grid-template-columns:repeat(8,minmax(0,1fr))}.tab{font-size:7px;padding:8px 0;gap:3px}.tab .ico{font-size:16px}
 }
 @media(max-width:370px){.tab{font-size:6px}.tab .ico{font-size:15px}.badge-grid{gap:7px}.badge-card{padding-left:8px;padding-right:8px}}
+
+
+/* MAX ARCHIVE REDESIGN — editorial collection + achievement ledger */
+#trophies{padding-top:8px}
+#trophies .trophy-topline{padding:3px 0 15px;border-bottom:1px solid #202b3b}
+#trophies .trophy-season{color:#7e8ba1}
+.archive-intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px;padding:25px 0 23px}
+.archive-kicker{font-size:9px;letter-spacing:2.5px;font-weight:950;color:#9db4ff}
+.archive-intro h1{font-size:clamp(49px,15vw,82px);line-height:.79;letter-spacing:-5px;margin:13px 0 13px;font-weight:1000}
+.archive-intro h1 em{font-style:normal;color:var(--accent)}
+.archive-intro p{max-width:230px;color:#8e9bb0;font-size:11px;line-height:1.55;margin:0}
+.archive-score{min-width:105px;padding:13px 12px 11px;border-left:1px solid #34415a;border-bottom:1px solid #34415a;text-align:right}
+.archive-score span,.archive-score small{display:block;font-size:7px;letter-spacing:1.5px;color:#8492aa;font-weight:900}
+.archive-score strong{display:block;font-size:54px;line-height:1.02;letter-spacing:-4px;color:#f4f7ff}
+.archive-score small b{color:var(--accent)}
+.archive-meter{padding:16px 16px 13px;background:#101723;border:1px solid #28364c;border-radius:17px}
+.archive-meter-head{display:flex;justify-content:space-between;gap:10px;font-size:8px;letter-spacing:1.3px;font-weight:900;color:#a8b5c9}
+.archive-meter-head b{color:var(--accent);font-size:10px}
+.archive-meter-track{height:6px;background:#263248;border-radius:20px;margin:12px 0 15px;overflow:hidden}
+.archive-meter-track i{display:block;height:100%;background:linear-gradient(90deg,#668cff,var(--accent));border-radius:20px;box-shadow:0 0 13px rgba(185,255,88,.25);transition:width .35s}
+.archive-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.archive-stats div{display:flex;align-items:baseline;gap:6px;border-right:1px solid #29364a}
+.archive-stats div:last-child{border:0}
+.archive-stats strong{font-size:20px;letter-spacing:-1px;color:#edf2fb}
+.archive-stats span{font-size:7px;letter-spacing:.7px;color:#7f8da3;font-weight:900}
+.spotlight-label{display:flex;align-items:center;gap:8px;margin:27px 0 10px;color:#a7b3c7;font-size:8px;letter-spacing:1.7px;font-weight:950}
+.spotlight-pip{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.spotlight-line{height:1px;flex:1;background:#28364a}
+.badge-spotlight{display:grid;grid-template-columns:57px minmax(0,1fr) auto;align-items:center;gap:13px;padding:16px;border:1px solid #35465f;border-radius:18px;background:linear-gradient(115deg,#182437,#121b29 64%,#18251c);position:relative;overflow:hidden}
+.badge-spotlight:after{content:"";position:absolute;right:-45px;top:-70px;width:145px;height:145px;border:1px solid rgba(185,255,88,.12);border-radius:50%;box-shadow:0 0 0 15px rgba(185,255,88,.025),0 0 0 31px rgba(185,255,88,.018);pointer-events:none}
+.spotlight-icon{width:55px;height:55px;border-radius:16px;display:grid;place-items:center;background:#24334a;border:1px solid #516786;color:#c8d9ff;font-size:27px;font-weight:900}
+.spotlight-copy{min-width:0;position:relative;z-index:1}
+.spotlight-rarity{font-size:7px;letter-spacing:1.4px;color:#a9c0ff;font-weight:950}
+.spotlight-copy h2{font-size:19px;letter-spacing:-.6px;margin:4px 0 2px}
+.spotlight-copy p{font-size:9px;color:#9ba9bd;margin:0 0 9px;line-height:1.4}
+.spotlight-track{height:4px;background:#2b3a50;border-radius:9px;overflow:hidden}
+.spotlight-track i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .35s}
+.spotlight-copy>span{display:block;text-align:right;margin-top:5px;font-size:7px;letter-spacing:1px;color:#8392a8;font-weight:900}
+.spotlight-index{align-self:start;color:#65758d;font-size:9px;letter-spacing:1px;font-weight:950;position:relative;z-index:1}
+.archive-list-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 12px}
+.archive-list-head h2{font-size:25px;letter-spacing:-1px;margin:5px 0 0}
+.archive-total{font-size:8px;letter-spacing:1.3px;color:#78869d;font-weight:900}
+#trophies .badge-filters{gap:6px;padding-bottom:12px}
+#trophies .badge-filter{border-radius:999px;padding:9px 13px;background:#111927;border-color:#2a3850;color:#8e9bb0;font-size:8px}
+#trophies .badge-filter.active{background:#d0ff79;color:#10170a;border-color:#d0ff79;box-shadow:none}
+#trophies .badge-grid{display:flex;flex-direction:column;gap:7px}
+#trophies .badge-card{display:grid;grid-template-columns:43px minmax(0,1fr) 76px;align-items:center;gap:12px;min-height:0;padding:13px 12px;border-radius:14px;text-align:left;background:#101723;border:1px solid #253248;overflow:hidden}
+#trophies .badge-card:before{display:none}
+#trophies .badge-row-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#1c293a;border:1px solid #344a68;color:#c4d5f5;font-size:20px;font-weight:900}
+#trophies .badge-card.is-locked .badge-row-icon{background:#151d28;border-color:#293447;color:#68778d;filter:grayscale(.7)}
+#trophies .badge-row-main{min-width:0}
+#trophies .badge-row-meta{display:flex;gap:8px;align-items:center;font-size:7px;letter-spacing:1.1px;color:#718198;font-weight:900}
+#trophies .badge-row-meta b{color:var(--badge-color);font-size:7px}
+#trophies .badge-row-main h3{font-size:13px;line-height:1.2;margin:4px 0 2px;color:#edf2fb;letter-spacing:-.2px}
+#trophies .badge-card.is-locked .badge-row-main h3{color:#b3bdcc}
+#trophies .badge-row-main p{font-size:9px;line-height:1.35;color:#7f8da2;margin:0}
+#trophies .badge-row-track{height:3px;background:#273348;border-radius:9px;overflow:hidden;margin-top:8px}
+#trophies .badge-row-track i{display:block;height:100%;background:var(--badge-color);border-radius:9px}
+#trophies .badge-row-status{display:flex;flex-direction:column;align-items:flex-end;gap:3px;position:relative;z-index:1}
+#trophies .badge-row-status strong{font-size:12px;color:var(--badge-color);letter-spacing:-.3px}
+#trophies .badge-row-status span{font-size:6px;letter-spacing:.8px;color:#8290a5;font-weight:950;text-align:right}
+#trophies .badge-row-status small{font-size:7px;color:#65748a;text-align:right}
+#trophies .badge-card.is-earned{border-color:rgba(185,255,88,.2);background:linear-gradient(100deg,#17221c,#101723 65%)}
+#trophies .badge-card.is-earned .badge-row-icon{background:#263820;border-color:#536f3d;color:#d9ffad}
+#trophies .badge-card.is-earned .badge-row-status strong{color:#c9ff85}
+#trophies .trophy-footnote{margin-top:16px;border-left-color:#668cff;background:rgba(102,140,255,.045);color:#78879e}
+.archive-empty{padding:22px 14px;border:1px dashed #334158;border-radius:14px;color:#8997aa;font-size:11px;text-align:center}
+@media(min-width:700px){#trophies .badge-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start}.archive-intro{padding-top:34px}.archive-intro h1{font-size:86px}}
+@media(max-width:390px){.archive-intro h1{font-size:47px;letter-spacing:-4px}.archive-score{min-width:91px}.archive-score strong{font-size:47px}.archive-stats span{font-size:6px}.badge-spotlight{grid-template-columns:47px minmax(0,1fr) auto;gap:9px;padding:12px}.spotlight-icon{width:45px;height:45px;border-radius:13px;font-size:23px}#trophies .badge-card{grid-template-columns:37px minmax(0,1fr) 65px;gap:9px;padding:11px 9px}#trophies .badge-row-icon{width:36px;height:36px;border-radius:11px;font-size:18px}}
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
@@ -521,13 +590,14 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
 </section>
 
 <section class="view" id="trophies">
-<div class="trophy-topline"><span class="eyebrow">MAX / ACHIEVEMENT ARCHIVE</span><span class="trophy-season">COLLECTION 001</span></div>
-<div class="trophy-heading"><div><h1>Trophy Room<span>.</span></h1><p class="sub">Proof of work. Every badge is earned, never handed out.</p></div><div class="trophy-emblem">⬡</div></div>
-<div class="trophy-hero"><div class="trophy-hero-copy"><div class="eyebrow">YOUR COLLECTION</div><div class="trophy-total"><strong id="badgeUnlocked">0</strong><span> / <b id="badgeTotal">25</b> UNLOCKED</span></div><div class="trophy-progress"><i id="badgeProgress"></i></div><div class="trophy-next" id="badgeNext">Your first achievement is waiting.</div></div><div class="trophy-hero-medal"><div class="medal-ring"><span>MAX</span><b>✦</b></div><small>THE COLLECTION</small></div></div>
-<div class="trophy-stats"><div><strong id="badgeCommon">0</strong><span>COMMON+</span></div><div><strong id="badgeRare">0</strong><span>RARE+</span></div><div><strong id="badgeLocked">25</strong><span>LOCKED</span></div></div>
-<div class="trophy-section-head"><div><div class="eyebrow">THE ARCHIVE</div><h2>All achievements</h2></div><span class="trophy-count" id="badgeCountLabel">0 / 25</span></div>
+<div class="trophy-topline"><span class="eyebrow">MAX / THE RECORD</span><span class="trophy-season">ACHIEVEMENTS · 001</span></div>
+<div class="archive-intro"><div><div class="archive-kicker">YOUR WORK, RECORDED</div><h1>THE<br><em>ARCHIVE.</em></h1><p>Twenty-five milestones. One standard: earn every one.</p></div><div class="archive-score"><span>COLLECTION</span><strong id="badgeUnlocked">00</strong><small>OF <b id="badgeTotal">25</b> EARNED</small></div></div>
+<div class="archive-meter"><div class="archive-meter-head"><span>COLLECTION COMPLETION</span><b id="badgeCountLabel">0 / 25</b></div><div class="archive-meter-track"><i id="badgeProgress"></i></div><div class="archive-stats"><div><strong id="badgeCommon">0</strong><span>STANDARD +</span></div><div><strong id="badgeRare">0</strong><span>RARE +</span></div><div><strong id="badgeLocked">25</strong><span>REMAINING</span></div></div></div>
+<div class="spotlight-label"><span class="spotlight-pip"></span> YOUR NEXT TARGET <span class="spotlight-line"></span></div>
+<div class="badge-spotlight"><div class="spotlight-icon" id="badgeSpotlightIcon">✦</div><div class="spotlight-copy"><div class="spotlight-rarity" id="badgeSpotlightRarity">COMMON · IN PROGRESS</div><h2 id="badgeSpotlightTitle">First Finish</h2><p id="badgeNext">Complete your first task to unlock this badge.</p><div class="spotlight-track"><i id="badgeSpotlightFill"></i></div><span id="badgeSpotlightProgress">0 / 1</span></div><div class="spotlight-index" id="badgeSpotlightIndex">01</div></div>
+<div class="archive-list-head"><div><span class="eyebrow">THE FULL SET</span><h2>Milestones</h2></div><span class="archive-total">25 BADGES</span></div>
 <div class="badge-filters" id="badgeFilters"></div><div class="badge-grid" id="badgeGrid"></div>
-<div class="trophy-footnote">Badges unlock from recorded MAX activity on this device. Your achievements stay saved with your MAX data backup.</div>
+<div class="trophy-footnote">Achievements are calculated from activity saved on this device. Your collection is included in MAX backups.</div>
 </section></main></div>
 <nav><div class="navinner">
 <button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
@@ -620,19 +690,48 @@ function renderBadges(){
  let stats=getBadgeStats(),newly=[];
  MAX_BADGES.forEach(b=>{if(!state.badges[b.id]&&b.test(stats)){state.badges[b.id]={unlockedAt:todayKey()};newly.push(b);stats.unlocked++}});
  if(newly.length){persist();showToast('BADGE UNLOCKED · '+newly[0].name)}
- const unlocked=MAX_BADGES.filter(b=>!!state.badges[b.id]),common=unlocked.filter(b=>['COMMON','UNCOMMON'].includes(b.rarity)).length,rare=unlocked.filter(b=>['RARE','EPIC','LEGENDARY'].includes(b.rarity)).length,next=MAX_BADGES.find(b=>!state.badges[b.id]);
- $('badgeUnlocked').textContent=unlocked.length;$('badgeTotal').textContent=MAX_BADGES.length;$('badgeProgress').style.width=(unlocked.length/MAX_BADGES.length*100)+'%';
- $('badgeCommon').textContent=common;$('badgeRare').textContent=rare;$('badgeLocked').textContent=MAX_BADGES.length-unlocked.length;$('badgeCountLabel').textContent=unlocked.length+' / '+MAX_BADGES.length+' COLLECTED';
- $('badgeNext').textContent=next?'NEXT UP · '+next.name+' — '+next.hint:'Collection complete. You have every MAX badge.';
+ const unlocked=MAX_BADGES.filter(b=>!!state.badges[b.id]);
+ const common=unlocked.filter(b=>['COMMON','UNCOMMON'].includes(b.rarity)).length;
+ const rare=unlocked.filter(b=>['RARE','EPIC','LEGENDARY'].includes(b.rarity)).length;
+ const locked=MAX_BADGES.filter(b=>!state.badges[b.id]);
+ const progressOf=b=>Math.max(0,Math.min(1,(Number(b.progress(stats))||0)/b.target));
+ const next=locked.slice().sort((a,b)=>progressOf(b)-progressOf(a))[0];
+ $('badgeUnlocked').textContent=String(unlocked.length).padStart(2,'0');
+ $('badgeTotal').textContent=MAX_BADGES.length;
+ $('badgeProgress').style.width=(unlocked.length/MAX_BADGES.length*100)+'%';
+ $('badgeCommon').textContent=common;
+ $('badgeRare').textContent=rare;
+ $('badgeLocked').textContent=locked.length;
+ $('badgeCountLabel').textContent=unlocked.length+' / '+MAX_BADGES.length+' EARNED';
+ if(next){
+  const raw=Math.max(0,Number(next.progress(stats))||0),pct=progressOf(next)*100;
+  $('badgeSpotlightIcon').textContent=next.icon;
+  $('badgeSpotlightRarity').textContent=next.rarity+' · IN PROGRESS';
+  $('badgeSpotlightTitle').textContent=next.name;
+  $('badgeNext').textContent=next.hint+'.';
+  $('badgeSpotlightFill').style.width=pct+'%';
+  $('badgeSpotlightProgress').textContent=Math.min(raw,next.target)+' / '+next.target+' COMPLETE';
+  $('badgeSpotlightIndex').textContent=String(MAX_BADGES.indexOf(next)+1).padStart(2,'0');
+ }else{
+  $('badgeSpotlightIcon').textContent='✦';
+  $('badgeSpotlightRarity').textContent='COLLECTION COMPLETE';
+  $('badgeSpotlightTitle').textContent='Every milestone earned.';
+  $('badgeNext').textContent='You have completed the full MAX achievement set.';
+  $('badgeSpotlightFill').style.width='100%';
+  $('badgeSpotlightProgress').textContent='25 / 25 COMPLETE';
+  $('badgeSpotlightIndex').textContent='MAX';
+ }
  const recent=unlocked.slice(-4).reverse();
  $('achievementBadges').innerHTML=recent.length?recent.map(b=>'<span class="unlock earned"><b>'+b.icon+'</b>'+b.name+'</span>').join(''):'<span class="shelf-empty">Your first badge is waiting in the Trophy Room.</span>';
- const filters=[['ALL','ALL BADGES'],['UNLOCKED','UNLOCKED'],['LOCKED','LOCKED'],['LEGENDARY','LEGENDARY']];
+ const filters=[['ALL','ALL BADGES'],['UNLOCKED','EARNED'],['LOCKED','LOCKED'],['LEGENDARY','LEGENDARY']];
  $('badgeFilters').innerHTML=filters.map(([id,label])=>'<button class="badge-filter '+(badgeFilter===id?'active':'')+'" data-bfilter="'+id+'">'+label+'</button>').join('');
  document.querySelectorAll('[data-bfilter]').forEach(btn=>btn.onclick=()=>{badgeFilter=btn.dataset.bfilter;renderBadges()});
  const visible=MAX_BADGES.filter(b=>badgeFilter==='ALL'||(badgeFilter==='UNLOCKED'?!!state.badges[b.id]:badgeFilter==='LOCKED'?!state.badges[b.id]:b.rarity==='LEGENDARY'));
- $('badgeGrid').innerHTML=visible.map(b=>{const earned=!!state.badges[b.id],raw=Number(b.progress(stats))||0,pct=Math.max(0,Math.min(100,raw/b.target*100));
- return '<article class="badge-card '+(earned?'is-earned':'is-locked')+' rarity-'+b.rarity.toLowerCase()+'"><div class="badge-card-top"><span>'+b.category+'</span><span class="rarity-label">'+b.rarity+'</span></div><div class="badge-medal"><div class="badge-medal-inner"><span>'+b.icon+'</span></div></div><div class="badge-card-title">'+b.name+'</div><div class="badge-card-desc">'+b.desc+'</div><div class="badge-card-bottom">'+(earned?'<span class="earned-label">✓ UNLOCKED</span><span class="earned-date">'+state.badges[b.id].unlockedAt+'</span>':'<span class="locked-label">LOCKED</span><span class="badge-progress-text">'+Math.min(raw,b.target)+' / '+b.target+'</span>')+'</div><div class="badge-mini-track"><i style="width:'+pct+'%"></i></div></article>';
+ $('badgeGrid').innerHTML=visible.map((b,i)=>{
+  const earned=!!state.badges[b.id],raw=Math.max(0,Number(b.progress(stats))||0),pct=progressOf(b)*100;
+  return '<article class="badge-card '+(earned?'is-earned':'is-locked')+' rarity-'+b.rarity.toLowerCase()+'"><div class="badge-row-icon">'+b.icon+'</div><div class="badge-row-main"><div class="badge-row-meta"><span>'+b.category+'</span><b>'+b.rarity+'</b></div><h3>'+esc(b.name)+'</h3><p>'+esc(b.desc)+'</p><div class="badge-row-track"><i style="width:'+pct+'%"></i></div></div><div class="badge-row-status">'+(earned?'<strong>✓</strong><span>EARNED</span><small>'+esc(state.badges[b.id].unlockedAt)+'</small>':'<strong>'+Math.round(pct)+'%</strong><span>IN PROGRESS</span><small>'+Math.min(raw,b.target)+' / '+b.target+'</small>')+'</div></article>';
  }).join('');
+ if(!visible.length)$('badgeGrid').innerHTML='<div class="archive-empty">Nothing in this section yet. Keep building.</div>';
 }
 function renderQuestBoard(){
  const today=todayKey(),tasksToday=state.tasks.filter(t=>t.date===today),doneToday=tasksToday.filter(t=>t.done).length;
