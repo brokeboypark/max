@@ -1,41 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a0f">
-<title>MAX</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>MAX</title>
 <style>
-:root{color-scheme:dark;--bg:#080a0f;--surface:#10141c;--surface2:#151b25;--line:#202938;--text:#eef2f8;--muted:#8995a7;--blue:#68aefc;--green:#76d6ae}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-.app{max-width:760px;min-height:100vh;margin:auto;padding:0 18px 24px;display:flex;flex-direction:column}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:15px;font-weight:750;letter-spacing:2.5px}.brand span{color:var(--blue)}.connection{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:6px;height:6px;border-radius:50%;background:#778397}
-main{flex:1;padding:36px 0 20px}.welcome{margin:4px 0 28px}.welcome .eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}h1{font-size:clamp(29px,7vw,39px);letter-spacing:-1.5px;line-height:1.1;margin:9px 0 8px}.welcome p{color:var(--muted);margin:0;font-size:14px}
-.agentbar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.agentbar::-webkit-scrollbar{display:none}.agent{flex:0 0 auto;border:1px solid var(--line);border-radius:30px;background:transparent;color:#aab5c5;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}.agent.active{background:#172438;border-color:#31547c;color:#dcecff}
-.chat{border:1px solid var(--line);background:#0d1118;border-radius:18px;min-height:220px;padding:16px}.chathead{font-size:10px;color:var(--muted);letter-spacing:1.6px;margin-bottom:14px}.message{max-width:92%;padding:11px 13px;border-radius:13px;margin:9px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{background:var(--surface2);color:#dce4ef;border-top-left-radius:4px}.user{background:#18314d;color:#e8f3ff;margin-left:auto;border-top-right-radius:4px}.empty{color:var(--muted);font-size:13px;padding:12px 2px}
-.composer{margin-top:12px;border:1px solid #293548;background:var(--surface);border-radius:16px;padding:9px;display:flex;gap:8px;align-items:flex-end}.composer textarea{flex:1;min-width:0;resize:none;max-height:130px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:9px}.send{border:0;border-radius:11px;background:#dcecff;color:#0b1420;font-weight:750;padding:11px 14px;cursor:pointer}.send:disabled{opacity:.35}.tools{display:flex;gap:8px;margin-top:10px;align-items:center;justify-content:space-between}.tool{background:transparent;border:0;color:#a8b4c5;font:inherit;font-size:12px;padding:7px 2px;cursor:pointer}.tool:disabled{opacity:.35}.note{font-size:11px;color:#738096;line-height:1.45;margin-top:13px}.status{font-size:11px;color:var(--green);min-height:17px;margin-top:8px}
-@media(min-width:600px){.app{padding-left:28px;padding-right:28px}main{padding-top:55px}.chat{min-height:300px;padding:20px}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:#242424;--ink:#f4f4f4;--muted:#777;--soft:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:680px;min-height:100dvh;margin:auto;padding:0 22px calc(100px + env(safe-area-inset-bottom))}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:14px;font-weight:750;letter-spacing:3px}.logo span{color:#777}.date{font-size:11px;color:var(--muted);letter-spacing:.8px}
+main{padding:34px 0 24px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+h1{font-size:35px;letter-spacing:-1.8px;line-height:1.08;margin:9px 0 7px;font-weight:650}.sub{color:var(--muted);font-size:13px;margin:0}
+.sectiontop{display:flex;align-items:center;justify-content:space-between;margin:30px 0 12px}.sectiontop h2{font-size:15px;font-weight:600;margin:0}.count{font-size:11px;color:var(--muted)}
+.progress{display:flex;gap:4px;margin:20px 0 25px}.progress i{height:3px;flex:1;background:#292929;border-radius:4px}.progress i.done{background:#eee}
+.tasklist{display:flex;flex-direction:column}.task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #1d1d1d}.check{width:19px;height:19px;border:1px solid #555;border-radius:50%;background:transparent;flex:none;display:grid;place-items:center;color:#111;font-size:12px}.task.done .check{background:#eee;border-color:#eee}.task.done .taskname{text-decoration:line-through;color:#666}.taskname{flex:1;font-size:14px}.delete{border:0;background:none;color:#555;font-size:19px;padding:0 3px}.empty{padding:24px 0;color:#777;font-size:13px}
+.addrow{display:flex;gap:8px;margin-top:16px}.field{width:100%;min-width:0;background:#111;border:1px solid #252525;border-radius:10px;padding:12px 13px;color:#eee;outline:none}.field:focus{border-color:#666}.add{border:1px solid #eee;background:#eee;color:#111;border-radius:10px;padding:0 17px;font-weight:650}
+.card{background:var(--panel);border:1px solid #202020;border-radius:15px;padding:17px;margin-top:12px}.journalbox{width:100%;min-height:170px;resize:vertical;background:transparent;border:0;color:#eee;outline:0;font-size:14px;line-height:1.6}.save{background:#eee;color:#111;border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:650}.entry{padding:15px 0;border-bottom:1px solid #222}.entrydate{font-size:10px;color:#777;letter-spacing:1px;margin-bottom:6px}.entrytext{font-size:13px;white-space:pre-wrap;color:#ccc}
+.goal{padding:16px 0;border-bottom:1px solid #222}.goalhead{display:flex;justify-content:space-between;gap:12px;font-size:14px}.goalbar{height:3px;background:#292929;margin-top:12px;border-radius:4px;overflow:hidden}.goalbar i{display:block;height:100%;background:#eee}.goalactions{display:flex;justify-content:space-between;align-items:center;margin-top:9px}.smallbtn{background:none;border:1px solid #333;color:#aaa;border-radius:7px;padding:5px 9px;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,9,.94);backdrop-filter:blur(18px);border-top:1px solid #202020;display:flex;justify-content:center;z-index:5}.navinner{width:min(100%,620px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.tab{border:0;background:none;color:#666;padding:8px 3px;font-size:10px;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:5px}.tab .ico{font-size:17px;line-height:1}.tab.active{color:#f4f4f4}
+.view{display:none}.view.active{display:block}.quiet{color:#777;font-size:12px;margin-top:14px}
+@media(min-width:600px){.app{padding-left:30px;padding-right:30px}main{padding-top:48px}}
+</style></head>
 <body><div class="app">
-<header><div class="brand">PROJECT <span>MAX</span></div><div class="connection"><i class="dot"></i> MANUAL CHAT BRIDGE</div></header>
+<header><div class="logo">M<span>A</span>X</div><div class="date" id="date"></div></header>
 <main>
-<section class="welcome"><div class="eyebrow">PERSONAL AI COMMAND CENTRE</div><h1>What are we working on?</h1><p>One conversation. Five specialist modes.</p></section>
-<nav class="agentbar" aria-label="Choose an agent">
-<button class="agent active" data-agent="JARVIS">JARVIS</button><button class="agent" data-agent="MARKETS">Markets</button><button class="agent" data-agent="BUSINESS">Business</button><button class="agent" data-agent="PERFORMANCE">Performance</button><button class="agent" data-agent="RESEARCH">Research</button>
-</nav>
-<section class="chat" aria-live="polite"><div class="chathead" id="chathead">JARVIS · COMMAND</div><div id="messages"><div class="message assistant">Project MAX is ready. Choose a specialist and enter a task to prepare a prompt for ChatGPT.</div></div></section>
-<form class="composer" id="form"><textarea id="cmd" rows="1" placeholder="Message MAX…" aria-label="Message MAX"></textarea><button class="send" id="send" type="submit">↑</button></form>
-<div class="tools"><button class="tool" id="copy" disabled>Copy prepared prompt</button><button class="tool" id="open" disabled>Open ChatGPT ↗</button></div>
-<div class="status" id="status" aria-live="polite"></div>
-<p class="note">This version prepares prompts but does not receive AI replies inside MAX. Direct in-app ChatGPT requires a separate supported integration; your ChatGPT subscription cannot simply be embedded in a custom website.</p>
-</main>
-</div>
+<section class="view active" id="today">
+<div class="eyebrow">YOUR SPACE</div><h1 id="greeting">Today.</h1><p class="sub" id="todaySub">A clear head. A clear plan.</p>
+<div class="progress" id="dayProgress" aria-label="Daily task progress"></div>
+<div class="sectiontop"><h2>Today's focus</h2><span class="count" id="todayCount">0 / 0</span></div>
+<div class="tasklist" id="todayTasks"></div>
+<div class="addrow"><input class="field" id="todayInput" placeholder="Add a task…" maxlength="100"><button class="add" id="todayAdd">Add</button></div>
+<div class="sectiontop"><h2>Daily note</h2><span class="count">JOURNAL</span></div>
+<div class="card"><textarea class="journalbox" id="quickNote" placeholder="What’s on your mind today?"></textarea><button class="save" id="saveNote">Save entry</button></div>
+</section>
+<section class="view" id="tasks">
+<div class="eyebrow">GET IT DONE</div><h1>Tasks.</h1><p class="sub">Keep the important things moving.</p>
+<div class="sectiontop"><h2>All tasks</h2><span class="count" id="allCount"></span></div><div class="tasklist" id="allTasks"></div>
+<div class="addrow"><input class="field" id="taskInput" placeholder="Add a task…" maxlength="100"><button class="add" id="taskAdd">Add</button></div>
+</section>
+<section class="view" id="journal">
+<div class="eyebrow">THINK CLEARLY</div><h1>Journal.</h1><p class="sub">Keep a record of what matters.</p>
+<div class="card"><textarea class="journalbox" id="journalInput" placeholder="Write something worth remembering…"></textarea><button class="save" id="journalSave">Save entry</button></div>
+<div class="sectiontop"><h2>Past entries</h2><span class="count" id="entryCount"></span></div><div id="entries"></div>
+</section>
+<section class="view" id="goals">
+<div class="eyebrow">LONG GAME</div><h1>Goals.</h1><p class="sub">Small steps. Visible progress.</p>
+<div class="sectiontop"><h2>Your goals</h2><span class="count" id="goalCount"></span></div><div id="goalList"></div>
+<div class="addrow"><input class="field" id="goalInput" placeholder="Add a goal…" maxlength="80"><button class="add" id="goalAdd">Add</button></div>
+<p class="quiet">Progress is updated manually. No imaginary productivity metrics.</p>
+</section>
+</main></div>
+<nav><div class="navinner">
+<button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
+<button class="tab" data-view="tasks"><span class="ico">☷</span>Tasks</button>
+<button class="tab" data-view="journal"><span class="ico">✎</span>Journal</button>
+<button class="tab" data-view="goals"><span class="ico">◎</span>Goals</button>
+</div></nav>
 <script>
-let selected='JARVIS',prepared='';const messages=document.getElementById('messages'),status=document.getElementById('status');
-const roles={JARVIS:'You are JARVIS, the central commander for Project MAX. Be concise, strategic and action-oriented. Break requests into clear steps, identify risks, and ask before consequential external actions.',MARKETS:'You are the Project MAX Markets analyst. Explain market and company news carefully, distinguish facts from speculation, cite sources when available, and do not give personalised investment instructions.',BUSINESS:'You are the Project MAX Business agent. Help evaluate business ideas, sales, operations and opportunities. Give practical steps, assumptions and risks.',PERFORMANCE:'You are the Project MAX Performance agent. Help turn goals into realistic plans, prioritise execution, and track progress without overcomplicating.',RESEARCH:'You are the Project MAX Research agent. Research questions systematically, separate verified facts from uncertainty, and provide sources and concise findings.'};
-function bubble(text,kind){const el=document.createElement('div');el.className='message '+kind;el.textContent=text;messages.append(el);el.scrollIntoView({block:'nearest'});}
-document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.agent;document.querySelectorAll('.agent').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('chathead').textContent=selected+' · COMMAND';status.textContent='Specialist changed to '+selected+'.';}));
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('cmd'),value=input.value.trim();if(!value)return;prepared=roles[selected]+'\n\nProject context: You are one of five specialist agents inside Project MAX. The user is Parker.\n\nTask: '+value+'\n\nRespond with a clear bottom line, key reasoning, and concrete next actions. Be honest about anything you cannot actually execute.';bubble(value,'user');bubble('Prompt prepared for '+selected+'. Copy it and open ChatGPT to receive the actual AI response.','assistant');document.getElementById('copy').disabled=false;document.getElementById('open').disabled=false;status.textContent='Prompt ready. Copy it to continue in ChatGPT.';input.value='';});
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(prepared);status.textContent='Copied. Open ChatGPT and paste your prompt.';}catch(e){status.textContent='Clipboard permission blocked. Try again from the live Safari page.';}});
-document.getElementById('open').addEventListener('click',()=>window.open('https://chatgpt.com/','_blank','noopener'));
+const $=id=>document.getElementById(id),key='max_personal_v1';
+let state={tasks:[],entries:[],goals:[]};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+const persist=()=>localStorage.setItem(key,JSON.stringify(state));
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
+$('greeting').textContent=new Date().getHours()<12?'Morning.':new Date().getHours()<18?'Afternoon.':'Evening.';
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));render()});
+function addTask(v){v=v.trim();if(!v)return;state.tasks.unshift({id:Date.now()+Math.random(),name:v,done:false,date:todayKey()});persist();render()}
+function taskHTML(t){return '<div class="task '+(t.done?'done':'')+'"><button class="check" data-check="'+t.id+'">'+(t.done?'✓':'')+'</button><span class="taskname">'+esc(t.name)+'</span><button class="delete" aria-label="Delete task" data-delete="'+t.id+'">×</button></div>'}
+function bindTasks(){document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>String(x.id)===b.dataset.check);if(t)t.done=!t.done;persist();render()});document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{state.tasks=state.tasks.filter(x=>String(x.id)!==b.dataset.delete);persist();render()})}
+function render(){const todays=state.tasks.filter(t=>t.date===todayKey()),done=todays.filter(t=>t.done).length;$('todayCount').textContent=done+' / '+todays.length;$('todayTasks').innerHTML=todays.length?todays.map(taskHTML).join(''):'<div class="empty">Nothing on the list. Add your first priority.</div>';$('allTasks').innerHTML=state.tasks.length?state.tasks.map(taskHTML).join(''):'<div class="empty">Your task list is clear.</div>';$('allCount').textContent=state.tasks.length+' TOTAL';$('dayProgress').innerHTML=Array.from({length:Math.max(1,Math.min(24,todays.length||8))},(_,i)=>'<i class="'+(i<done?'done':'')+'"></i>').join('');bindTasks();
+$('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
+$('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
+document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
+}
+$('todayAdd').onclick=()=>{addTask($('todayInput').value);$('todayInput').value=''};$('todayInput').onkeydown=e=>{if(e.key==='Enter')$('todayAdd').click()};
+$('taskAdd').onclick=()=>{addTask($('taskInput').value);$('taskInput').value=''};$('taskInput').onkeydown=e=>{if(e.key==='Enter')$('taskAdd').click()};
+function saveEntry(text){text=text.trim();if(!text)return;state.entries.unshift({date:new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}),text});persist();render()}
+$('saveNote').onclick=()=>{saveEntry($('quickNote').value);$('quickNote').value=''};$('journalSave').onclick=()=>{saveEntry($('journalInput').value);$('journalInput').value=''};
+$('goalAdd').onclick=()=>{const v=$('goalInput').value.trim();if(!v)return;state.goals.unshift({id:Date.now()+Math.random(),name:v,progress:0});$('goalInput').value='';persist();render()};$('goalInput').onkeydown=e=>{if(e.key==='Enter')$('goalAdd').click()};
+render();
 </script></body></html>
