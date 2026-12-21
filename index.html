@@ -131,8 +131,8 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-a
 #battle .card:first-of-type{border-radius:22px;background:radial-gradient(circle at 95% 0%,rgba(185,255,88,.16),transparent 35%),linear-gradient(130deg,#1d2b22,#111a22);padding:21px}
 #battle .commandgrid .metric{border-radius:15px}
 nav{padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(7,10,16,.97)}
-.navinner{width:min(100%,560px);padding:4px;background:#111927;border:1px solid #26344a;border-radius:18px;gap:3px}
-.tab{padding:9px 1px;border-radius:13px;gap:4px}
+.navinner{width:min(100%,620px);padding:4px;background:#111927;border:1px solid #26344a;border-radius:18px;gap:2px;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tab{padding:9px 0;border-radius:13px;gap:4px;font-size:8px}
 .tab.active{background:linear-gradient(180deg,rgba(185,255,88,.14),rgba(185,255,88,.045));color:var(--accent)}
 .tab .ico{font-size:17px}
 @media(min-width:600px){
@@ -222,7 +222,7 @@ nav{background:rgba(6,9,15,.92);border:0;padding:8px 12px calc(12px + env(safe-a
  #journal #entries{grid-template-columns:1fr}
 }
 @media(min-width:701px){.view:not(#today){max-width:920px;margin:0 auto}}
-</style></head>
+/* Earn */ .earnhero{border:1px solid #4d6240;border-radius:23px;padding:21px;background:linear-gradient(135deg,#1c2a20,#111a23);margin-top:20px}.earnmetrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.earnmetric{border:1px solid #2c3b50;background:#111927;border-radius:15px;padding:14px}.earnmetric strong{display:block;font-size:25px}.earnmetric span{font-size:8px;color:#8997ad;letter-spacing:1px}.earnstatus{border:1px solid #39465a;background:#121b29;border-radius:13px;padding:12px;font-size:10px;color:#bdc9db;line-height:1.5}.earnrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #263247}.earnrowcopy{flex:1}.earnrowcopy strong{display:block;font-size:12px}.earnrowcopy span{font-size:9px;color:#8997ad}.earnamount{font-size:13px;font-weight:850;color:#d9ffb5}.earnform{display:grid;grid-template-columns:1fr 105px;gap:8px;margin-top:12px}.earnform button{grid-column:1/-1;min-height:43px}</style></head>
 <body><div class="app">
 <header><div class="logo">M<span>A</span>X</div><div class="date" id="date"></div></header>
 <main>
@@ -283,6 +283,7 @@ nav{background:rgba(6,9,15,.92);border:0;padding:8px 12px calc(12px + env(safe-a
 <div class="sectiontop"><h2>Rank ladder</h2><span class="count">SEASON 01</span></div><div id="rankLadder"></div>
 <p class="notice">MAX rewards completed actions, not time spent in the app. Your XP and rank do not reset when a season changes.</p>
 </section>
+<section class="view" id="earn"><div class="eyebrow">MAX REWARDS · EARN</div><h1>Earn.</h1><p class="sub">A transparent home for real rewards. No pretend offers.</p><div class="earnhero"><div class="eyebrow">REWARDS CONTROL CENTRE</div><h2>Make progress count.</h2><p>Live offers and cash payouts are not connected yet.</p></div><div class="earnmetrics"><div class="earnmetric"><strong id="earnTotal">$0.00</strong><span>RECEIVED PAYOUTS LOGGED</span></div><div class="earnmetric"><strong id="earnCount">0</strong><span>PAYOUT RECORDS</span></div></div><div class="earnstatus"><strong>Provider connection: not enabled.</strong> This version records payouts already received. It does not process payments.</div><div class="sectiontop"><h2>Rewards categories</h2><span class="count">PLANNED</span></div><div class="card"><strong>Surveys & research</strong><p class="notice">Only age-eligible, approved offers will appear here.</p></div><div class="card"><strong>Game & app rewards</strong><p class="notice">Completions must be verified by the rewards partner.</p></div><div class="card"><strong>App testing & digital tasks</strong><p class="notice">Task terms and reward amounts must be clear.</p></div><div class="sectiontop"><h2>Log a payout received</h2></div><div class="card"><p class="notice">Only record money after it has actually reached you. This does not request or process a payment.</p><div class="earnform"><input class="field" id="earnSource" maxlength="60" placeholder="Where it came from"><input class="field" id="earnAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="$ amount"><button class="add" id="earnLog">Log received payout</button></div></div><div class="sectiontop"><h2>Payout history</h2><span class="count" id="earnHistoryCount">0 RECORDS</span></div><div class="card" id="earnHistory"><div class="empty">Your received payouts will appear here.</div></div><p class="notice">Live rewards require an approved partner, secure accounts, server-side completion verification and payout arrangements. Provider age rules apply.</p></section>
 </main></div>
 <nav><div class="navinner">
 <button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
@@ -292,10 +293,11 @@ nav{background:rgba(6,9,15,.92);border:0;padding:8px 12px calc(12px + env(safe-a
 <button class="tab" data-view="journal"><span class="ico">✎</span>Journal</button>
 <button class="tab" data-view="goals"><span class="ico">◎</span>Goals</button>
 <button class="tab" data-view="battle"><span class="ico">✦</span>Battle</button>
+<button class="tab" data-view="earn"><span class="ico">＄</span>Earn</button>
 </div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id),key='max_personal_v1';
-let state={tasks:[],entries:[],goals:[],habits:[],customQuests:[],xp:0};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){};if(!Array.isArray(state.tasks))state.tasks=[];if(!Array.isArray(state.entries))state.entries=[];if(!Array.isArray(state.goals))state.goals=[];if(!Array.isArray(state.habits))state.habits=[];if(!Array.isArray(state.customQuests))state.customQuests=[];state.xp=Number.isFinite(Number(state.xp))?Math.max(0,Number(state.xp)):0;state.focusSessions=Number.isFinite(Number(state.focusSessions))?Math.max(0,Number(state.focusSessions)):0;state.tasks.forEach(t=>{if(typeof t.done!=='boolean')t.done=false;if(!t.date)t.date=todayKey();if(!t.name)t.name='Untitled task'});state.habits.forEach(h=>{if(!h.checks||typeof h.checks!=='object')h.checks={};});
+let state={tasks:[],entries:[],goals:[],habits:[],customQuests:[],earnEntries:[],xp:0};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){};if(!Array.isArray(state.tasks))state.tasks=[];if(!Array.isArray(state.entries))state.entries=[];if(!Array.isArray(state.goals))state.goals=[];if(!Array.isArray(state.habits))state.habits=[];if(!Array.isArray(state.customQuests))state.customQuests=[];if(!Array.isArray(state.earnEntries))state.earnEntries=[];state.xp=Number.isFinite(Number(state.xp))?Math.max(0,Number(state.xp)):0;state.focusSessions=Number.isFinite(Number(state.focusSessions))?Math.max(0,Number(state.focusSessions)):0;state.tasks.forEach(t=>{if(typeof t.done!=='boolean')t.done=false;if(!t.date)t.date=todayKey();if(!t.name)t.name='Untitled task'});state.habits.forEach(h=>{if(!h.checks||typeof h.checks!=='object')h.checks={};});
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch(e){showToast('Could not save — export a backup');return false}};
 let toastTimer;function showToast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
 function awardXP(amount){state.xp=(Number(state.xp)||0)+amount;}
@@ -316,7 +318,7 @@ document.querySelectorAll('[data-hdelete]').forEach(b=>b.onclick=()=>{state.habi
 $('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
 $('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
 document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
-renderWeekly();renderBattle();renderIdentity(todays,done);renderQuestBoard();
+renderWeekly();renderBattle();renderIdentity(todays,done);renderQuestBoard();renderEarn();
 }
 function renderIdentity(todays,done){
  const xp=Number(state.xp)||0,level=Math.floor(xp/100)+1,within=xp%100;
@@ -369,6 +371,22 @@ function renderQuestBoard(){
 }
 $('customQuestAdd').onclick=()=>{const v=$('customQuestInput').value.trim();if(!v)return;state.customQuests.unshift({id:Date.now()+Math.random(),name:v,done:false});$('customQuestInput').value='';persist();render();showToast('Mission added')};
 $('customQuestInput').onkeydown=e=>{if(e.key==='Enter')$('customQuestAdd').click()};
+function renderEarn(){
+ const entries=state.earnEntries||[];
+ const total=entries.reduce((n,e)=>n+(Number(e.amount)||0),0);
+ $('earnTotal').textContent='$'+total.toFixed(2);
+ $('earnCount').textContent=String(entries.length);
+ $('earnHistoryCount').textContent=entries.length+' RECORDS';
+ $('earnHistory').innerHTML=entries.length?entries.map(e=>'<div class="earnrow"><div class="earnrowcopy"><strong>'+esc(e.source)+'</strong><span>'+esc(e.date)+'</span></div><div class="earnamount">+$'+Number(e.amount).toFixed(2)+'</div><button data-earn-delete="'+e.id+'">×</button></div>').join(''):'<div class="empty">Your received payouts will appear here.</div>';
+ document.querySelectorAll('[data-earn-delete]').forEach(b=>b.onclick=()=>{state.earnEntries=state.earnEntries.filter(e=>String(e.id)!==b.dataset.earnDelete);persist();renderEarn()});
+}
+$('earnLog').onclick=()=>{
+ const source=$('earnSource').value.trim();
+ const amount=Number($('earnAmount').value);
+ if(!source||!Number.isFinite(amount)||amount<=0){showToast('Enter a source and valid amount');return}
+ state.earnEntries.unshift({id:Date.now()+Math.random(),source:source,amount:Number(amount.toFixed(2)),date:new Date().toLocaleDateString()});
+ $('earnSource').value='';$('earnAmount').value='';persist();renderEarn();showToast('Payout record saved');
+};
 function renderWeekly(){
  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
  const keys=days.map(d=>d.toLocaleDateString('en-CA'));
@@ -409,7 +427,7 @@ $('habitAdd').onclick=()=>{const v=$('habitInput').value.trim();if(!v)return;sta
 $('habitInput').onkeydown=e=>{if(e.key==='Enter')$('habitAdd').click()};
 $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MAX-backup-'+todayKey()+'.json';a.click();URL.revokeObjectURL(url)};
 $('importTrigger').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.entries)||!Array.isArray(data.goals))throw new Error();if(!confirm('Replace this MAX version with the backup?'))return;state={tasks:data.tasks,entries:data.entries,goals:data.goals,habits:Array.isArray(data.habits)?data.habits:[],customQuests:Array.isArray(data.customQuests)?data.customQuests:[],questClaims:data.questClaims||{},weeklyQuestClaims:data.weeklyQuestClaims||{},xp:Number.isFinite(Number(data.xp))?Math.max(0,Number(data.xp)):0};persist();render();alert('Backup imported.')}catch(err){alert('Backup file could not be read.')}e.target.value=''};
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.entries)||!Array.isArray(data.goals))throw new Error();if(!confirm('Replace this MAX version with the backup?'))return;state={tasks:data.tasks,entries:data.entries,goals:data.goals,habits:Array.isArray(data.habits)?data.habits:[],customQuests:Array.isArray(data.customQuests)?data.customQuests:[],earnEntries:Array.isArray(data.earnEntries)?data.earnEntries:[],questClaims:data.questClaims||{},weeklyQuestClaims:data.weeklyQuestClaims||{},xp:Number.isFinite(Number(data.xp))?Math.max(0,Number(data.xp)):0};persist();render();alert('Backup imported.')}catch(err){alert('Backup file could not be read.')}e.target.value=''};
 
 let focusMode='focus',focusDuration=25*60,focusRemaining=focusDuration,focusEnd=0,focusInterval=null,focusRunning=false;
 function drawFocus(){const m=Math.floor(focusRemaining/60),s=focusRemaining%60;$('focusClock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('focusStart').textContent=focusRunning?'Pause':'Start session';$('focusStatus').textContent=focusRunning?(focusMode==='focus'?'FOCUS SESSION IN PROGRESS':'BREAK IN PROGRESS'):'READY WHEN YOU ARE';$('focusMode').textContent=focusMode==='focus'?'25 MIN FOCUS ▾':'05 MIN BREAK ▾';$('focusHint').textContent=focusMode==='focus'?'One task. One session. No switching.':'Take a proper breather. Then return.';$('focusCount').textContent=state.focusSessions+' sessions completed'}
