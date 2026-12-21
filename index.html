@@ -527,6 +527,175 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
 .archive-empty{padding:22px 14px;border:1px dashed #334158;border-radius:14px;color:#8997aa;font-size:11px;text-align:center}
 @media(min-width:700px){#trophies .badge-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start}.archive-intro{padding-top:34px}.archive-intro h1{font-size:86px}}
 @media(max-width:390px){.archive-intro h1{font-size:47px;letter-spacing:-4px}.archive-score{min-width:91px}.archive-score strong{font-size:47px}.archive-stats span{font-size:6px}.badge-spotlight{grid-template-columns:47px minmax(0,1fr) auto;gap:9px;padding:12px}.spotlight-icon{width:45px;height:45px;border-radius:13px;font-size:23px}#trophies .badge-card{grid-template-columns:37px minmax(0,1fr) 65px;gap:9px;padding:11px 9px}#trophies .badge-row-icon{width:36px;height:36px;border-radius:11px;font-size:18px}}
+
+/* MAX 2026 — complete interface rebuild: midnight command deck */
+:root{--bg:#070b14;--surface:#0e1624;--surface2:#142033;--line:#24344d;--ink:#f4f7ff;--muted:#91a0b8;--accent:#83aaff;--violet:#a58cff;--blue:#6e9bff;--radius:22px}
+html,body{background:#070b14}
+body{background:radial-gradient(ellipse at 72% -10%,rgba(70,112,210,.24),transparent 34%),radial-gradient(ellipse at 0% 48%,rgba(125,96,230,.09),transparent 27%),linear-gradient(160deg,#080d18 0%,#070b14 55%,#090e19 100%);color:#f4f7ff;letter-spacing:-.25px}
+body:before{opacity:.12;background-size:36px 36px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.app{max-width:1440px;padding-left:38px;padding-right:38px}
+header{height:78px;border-bottom:1px solid rgba(151,177,221,.13)}
+.brand-symbol{background:linear-gradient(145deg,#b8ceff,#628df0);color:#081020;border-radius:12px;box-shadow:0 8px 28px rgba(104,147,255,.2)}
+.logo span{color:#8db2ff}
+.brand-caption{color:#788aa8}
+.header-live i{background:#75e6bd;box-shadow:0 0 12px #75e6bd}
+.header-live{color:#91a1bb}
+.date{color:#8292ad}
+main{padding-top:38px}
+.eyebrow{color:#8db2ff;letter-spacing:2.1px}
+h1{font-size:clamp(48px,7vw,78px);letter-spacing:-5.5px}
+.sub{color:#9ba9c0}
+.sectiontop{margin:30px 0 14px}
+.sectiontop h2{font-size:15px;letter-spacing:-.45px;color:#f0f4fc}
+.count{color:#7f90ad}
+.today-mast{padding:0 0 23px;margin-bottom:20px;border-bottom:1px solid #1d2b41}
+.today-mast h1{font-size:clamp(56px,8vw,88px);letter-spacing:-7px;margin:12px 0 7px}
+.today-mast .sub{font-size:15px;color:#9eacc2}
+.mast-chip{color:#8798b3}
+.live-dot{background:#74e7bd;box-shadow:0 0 13px #74e7bd}
+.today-hero .questcard{min-height:250px;padding:31px 33px;border-radius:25px;border:1px solid #38527a;background:radial-gradient(ellipse at 95% 0%,rgba(110,155,255,.25),transparent 38%),linear-gradient(120deg,#182a47 0%,#101d32 58%,#111a2a 100%);box-shadow:0 24px 65px rgba(0,0,0,.28)}
+.today-hero .questtag{color:#b9d0ff}
+.today-hero .questtitle{font-size:clamp(33px,5vw,52px);letter-spacing:-2.4px;line-height:1.02}
+.today-hero .questdesc{color:#a8b8d1;font-size:13px}
+.today-hero .questreward{background:#263d62;border:1px solid #496ba0;color:#d8e6ff;border-radius:8px}
+.today-hero .questbar{background:#2b3b55}
+.today-hero .questbar i{background:linear-gradient(90deg,#6e9bff,#a58cff)}
+.today-hero .questfoot{color:#a8b9d4}
+.home-grid{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:18px}
+.home-main,.home-aside{gap:16px}
+.home-panel,.card,.questboardcard,#tasks #allTasks,#habits #habitList,#goals #goalList{background:linear-gradient(145deg,#111c2d,#0d1624);border:1px solid #243650;border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.16)}
+.home-panel{padding:20px 21px}
+.playercard{border:1px solid #344c6c;background:radial-gradient(circle at 100% 0%,rgba(110,155,255,.2),transparent 38%),linear-gradient(125deg,#162844,#101b2d 65%,#111a29);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.2)}
+.playeravatar{background:linear-gradient(145deg,#c5d8ff,#6c9aff);color:#0b1730;box-shadow:0 8px 25px rgba(110,155,255,.2)}
+.playeridentity .eyebrow{color:#a9c7ff}
+.playeridentity strong{font-size:24px}
+.playeridentity span,.playerbottom span{color:#9aacc7}
+.playeremblem{background:rgba(110,155,255,.12);border-color:#4b6894;color:#c4d8ff}
+.unlock{background:#15243a;border-color:#314967;color:#90a3c1}
+.unlock.earned{background:#243b5d;border-color:#668ac4;color:#e1edff}
+.overview-label{color:#e0e8f7}
+.overview-label span{color:#7f91ae}
+.metric,.weekstat{background:linear-gradient(145deg,#15243a,#101a2b);border:1px solid #293d5a;border-radius:17px}
+.metric:after{border-color:rgba(110,155,255,.15);box-shadow:0 0 0 12px rgba(110,155,255,.035),0 0 0 25px rgba(110,155,255,.02)}
+.metric strong{font-size:34px;color:#f2f6ff}
+.metric span{color:#91a2bd}
+.xpbox{background:#111d30;border:1px solid #304767;border-radius:16px}
+.xpbar{background:#293c59}
+.xpbar i{background:linear-gradient(90deg,#668fff,#a68dff);box-shadow:0 0 14px rgba(110,155,255,.24)}
+.focuspanel{border:1px solid #354d72;border-radius:23px;background:radial-gradient(circle at 95% 0%,rgba(110,155,255,.2),transparent 38%),linear-gradient(145deg,#172843,#101a2b 75%);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.focustag{color:#b9ceff}
+.focusmode{background:#1d3150;border-color:#46638e;color:#d9e6ff}
+.focustime{color:#f3f7ff}
+.focusprimary,.add,.save{background:linear-gradient(135deg,#a9c5ff,#6e9bff);color:#08152b;border-radius:12px;box-shadow:0 8px 22px rgba(110,155,255,.16)}
+.focussecondary,.smallbtn{background:#1a2940;border-color:#385171;color:#d8e5fa;border-radius:12px}
+.task{border-color:#22334c}
+.check{background:#111d30;border-color:#496080;border-radius:7px}
+.task.done .check{background:#8fb3ff;border-color:#8fb3ff}
+.taskname{font-size:14px;color:#e6ecf8}
+.task.done .taskname{color:#7788a3}
+.field{background:#0b1422;border:1px solid #2b405f;color:#f4f7ff;border-radius:12px}
+.field:focus{border-color:#7fa8ff;box-shadow:0 0 0 3px rgba(110,155,255,.12)}
+.questhero{border:1px solid #3b5680;border-radius:24px;background:radial-gradient(circle at 92% 0%,rgba(110,155,255,.24),transparent 38%),linear-gradient(135deg,#1b3152,#111e32 75%)}
+.questhero h2{font-size:clamp(30px,5vw,46px);letter-spacing:-2px}
+.questhero p{color:#b4c5df}
+.questhero .questbar{background:#2b4161}
+.questhero .questbar i{background:linear-gradient(90deg,#6e9bff,#a58cff)}
+.questboardcard{padding:17px;border-radius:17px}
+.questglyph{background:#1c3151;border-color:#49699b;color:#c6d9ff;border-radius:12px}
+.questclaim{background:#20395d;border-color:#4c70a5;color:#dce9ff;border-radius:10px}
+#tasks #allTasks,#habits #habitList,#goals #goalList{padding:8px 18px}
+#tasks .task{padding:17px 5px}
+.habitrow,.goal,.entry,.priority{border-color:#22334c}
+.daydot{background:#14233a;border-color:#344d70;color:#9eafc9}
+.daydot.done{background:#8fb3ff;border-color:#8fb3ff;color:#0b1730}
+.goalbar{background:#293b57}
+.goalbar i{background:linear-gradient(90deg,#6e9bff,#a58cff)}
+.journalbox{color:#f0f4fc}
+.entrydate{color:#9dbbff}
+.entrytext{color:#c2cee0}
+#battle .card:first-of-type{border-color:#3c5780;background:radial-gradient(circle at 95% 0%,rgba(110,155,255,.23),transparent 38%),linear-gradient(130deg,#1b3152,#111e32)}
+#battle #rankLadder{background:#101c2d;border-color:#293e5c;border-radius:20px}
+#battle .commandgrid .metric{background:#14233a}
+#trophies .archive-kicker,#trophies .eyebrow{color:#9dbbff}
+#trophies .archive-intro h1 em{color:#8fb3ff}
+#trophies .archive-meter{background:#111d30;border-color:#2b405f}
+#trophies .archive-meter-track{background:#2a3d5b}
+#trophies .archive-meter-track i{background:linear-gradient(90deg,#6e9bff,#a58cff)}
+#trophies .badge-spotlight{background:linear-gradient(115deg,#1a2d4b,#111d30 65%,#18243a);border-color:#3a547b}
+#trophies .spotlight-icon{background:#223a5e;border-color:#4d6fa3;color:#d5e4ff}
+#trophies .spotlight-rarity{color:#a9c6ff}
+#trophies .spotlight-line{background:#2b405e}
+#trophies .badge-filter{background:#111d30;border-color:#2b405f;color:#9aabc5}
+#trophies .badge-filter.active{background:#a9c5ff;color:#0a1730;border-color:#a9c5ff}
+#trophies .badge-card{background:#101c2d;border-color:#293e5c}
+#trophies .badge-card.is-earned{background:linear-gradient(100deg,#172a43,#101c2d 65%);border-color:rgba(143,179,255,.3)}
+#trophies .badge-card.is-earned .badge-row-icon{background:#233c60;border-color:#587bb0;color:#d9e8ff}
+#trophies .badge-card.is-earned .badge-row-status strong{color:#b9d0ff}
+#trophies .badge-row-icon{background:#1a2a42;border-color:#3a5478;color:#b9cfff}
+#trophies .badge-row-main h3{color:#edf3ff}
+#trophies .badge-row-main p{color:#8fa1bd}
+#trophies .badge-row-track{background:#2a3d5a}
+#trophies .badge-row-track i{background:var(--badge-color)}
+#trophies .trophy-footnote{background:rgba(110,155,255,.05);border-left-color:#6e9bff;color:#8a9cb8}
+nav{background:rgba(7,11,20,.91);border-top:1px solid rgba(142,170,215,.12);backdrop-filter:blur(28px)}
+.navinner{background:rgba(16,27,44,.97);border:1px solid #2b405e;border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.4)}
+.tab{color:#8092af}
+.tab.active{background:linear-gradient(145deg,#b7d0ff,#779fff);color:#08152b;box-shadow:0 7px 20px rgba(110,155,255,.2)}
+.toast{background:#a9c5ff;color:#0a1730;box-shadow:0 10px 30px rgba(110,155,255,.2)}
+/* Distinct page mastheads and responsive screen composition */
+#quests>h1,#tasks>h1,#habits>h1,#journal>h1,#goals>h1,#battle>h1{font-size:clamp(52px,8vw,78px);letter-spacing:-5.5px;margin:12px 0 7px}
+#quests>.eyebrow,#tasks>.eyebrow,#habits>.eyebrow,#journal>.eyebrow,#goals>.eyebrow,#battle>.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #2b4263;border-radius:7px;background:#101c2e;color:#9dbdff}
+#quests>.sub,#tasks>.sub,#habits>.sub,#journal>.sub,#goals>.sub,#battle>.sub{font-size:14px;max-width:470px}
+#quests .sectiontop,#tasks .sectiontop,#habits .sectiontop,#journal .sectiontop,#goals .sectiontop,#battle .sectiontop{border-bottom:1px solid #1f3048;padding-bottom:10px}
+#tasks #allTasks,#habits #habitList,#goals #goalList{margin-top:8px}
+#journal .card{background:linear-gradient(145deg,#14233a,#0f1a2b);border-color:#2b4263}
+#journal .save{margin-top:10px}
+#goals .dataactions button{background:#182944;border-color:#344e74;color:#d6e5ff;border-radius:10px}
+#battle .notice{color:#91a2bd}
+#battle #challengeList .card{background:#122039;border-color:#2b4263}
+#battle #challengeList .card .save{background:#a9c5ff}
+#today .home-panel{border-radius:22px}
+#today .home-main #todayTasks{border-color:#22334c}
+#today #weeklyCard{background:#111d30;border-color:#293e5c}
+@media(min-width:980px){
+ .app{margin-left:112px;margin-right:30px;max-width:calc(100% - 142px)}
+ nav{left:16px;width:78px;padding:7px}
+ .navinner{width:78px;display:flex;flex-direction:column;gap:7px;padding:7px;border-radius:21px}
+ .tab{min-height:59px;padding:9px 2px;font-size:8px}
+ .tab .ico{font-size:20px}
+}
+@media(max-width:700px){
+ .app{padding-left:16px;padding-right:16px}
+ header{height:68px}
+ .brand-symbol{width:34px;height:34px}
+ .header-live{display:none}
+ main{padding-top:24px}
+ .today-mast{display:block;margin-bottom:18px;padding-bottom:18px}
+ .today-mast h1{font-size:clamp(52px,15vw,68px);letter-spacing:-5px}
+ .today-hero .questcard{min-height:215px;padding:22px 19px;border-radius:21px}
+ .today-hero .questtitle{font-size:34px;letter-spacing:-1.6px}
+ .home-grid{display:flex;flex-direction:column;gap:12px}
+ .home-main,.home-aside{width:100%;gap:12px}
+ .home-panel{padding:15px;border-radius:18px}
+ .home-aside .playercard{padding:15px}
+ .overview-grid{gap:8px}
+ .metric{min-height:76px;padding:12px}
+ .metric strong{font-size:29px}
+ .focuspanel{padding:17px 14px;border-radius:20px}
+ .focustime{font-size:64px}
+ #quests>h1,#tasks>h1,#habits>h1,#journal>h1,#goals>h1,#battle>h1{font-size:clamp(49px,14vw,64px);letter-spacing:-4.5px}
+ #quests .questhero{min-height:205px;padding:21px;border-radius:21px}
+ #quests #dailyQuestBoard,#quests #customQuestBoard,#battle #challengeList{grid-template-columns:1fr}
+ #tasks #allTasks,#habits #habitList,#goals #goalList{padding:5px 12px;border-radius:17px}
+ #journal .card{padding:16px;border-radius:18px}
+ #trophies .archive-intro h1{font-size:clamp(46px,14vw,62px)}
+ #trophies .badge-card{grid-template-columns:38px minmax(0,1fr) 65px;padding:11px 9px;gap:9px}
+ #trophies .badge-row-icon{width:37px;height:37px}
+ .navinner{grid-template-columns:repeat(8,minmax(0,1fr));width:100%;padding:4px;gap:1px;border-radius:17px}
+ .tab{font-size:7px;padding:8px 0;gap:3px;border-radius:12px}
+ .tab .ico{font-size:16px}
+}
+@media(max-width:370px){.app{padding-left:12px;padding-right:12px}.tab{font-size:6px}.tab .ico{font-size:15px}}
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
