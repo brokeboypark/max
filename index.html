@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="Project MAX command dashboard">
+<title>MAX — Command</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#0d1422;--panel2:#101b2d;--line:#1b2b43;--blue:#39a9ff;--cyan:#69e0ff;--muted:#8294ad;--white:#edf5ff;--green:#5de0b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#12345a 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:26px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #276ca2;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:-2px;box-shadow:0 0 24px #168bdf30}.brand h1{font-size:20px;letter-spacing:3px;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:2px}.pill{border:1px solid #245079;background:#0b1d31;color:#8bd2ff;border-radius:30px;padding:7px 11px;font-size:10px;letter-spacing:1.2px;white-space:nowrap}
+.hero{padding:28px 0 22px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2.5px;font-weight:700}.hero h2{font-size:clamp(29px,6vw,46px);letter-spacing:-1.8px;line-height:1.08;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 26px}.stat,.agent,.command,.feed{background:linear-gradient(145deg,#101a2b,#0b111e);border:1px solid var(--line);border-radius:15px}.stat{padding:14px}.stat strong{display:block;font-size:23px;letter-spacing:-1px}.stat span{color:var(--muted);font-size:10px;letter-spacing:1.2px}
+.section{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.section h3{font-size:12px;letter-spacing:2px;margin:0}.section small{color:var(--muted);font-size:10px}
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agent{padding:16px;min-height:125px;text-align:left;color:inherit;cursor:pointer;transition:.18s;border-color:var(--line)}.agent:hover,.agent:focus{outline:none;border-color:#277bb5;transform:translateY(-1px)}.agenthead{display:flex;justify-content:space-between;align-items:center;gap:8px}.agentname{font-weight:700;font-size:14px}.status{font-size:9px;color:#7c91aa;letter-spacing:1px}.agent p{font-size:12px;color:var(--muted);margin:8px 0 0}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#60738a;margin-right:6px;vertical-align:1px}
+.command{padding:16px;margin-top:20px}.command h3{font-size:12px;letter-spacing:2px;margin:0 0 6px}.command p{color:var(--muted);font-size:12px;margin:0 0 12px}.entry{display:flex;gap:8px}.entry input{min-width:0;flex:1;background:#080f1b;border:1px solid #223752;border-radius:10px;padding:13px;color:var(--white);font:inherit;outline:none}.entry input:focus{border-color:var(--blue)}button.send{border:0;border-radius:10px;background:linear-gradient(135deg,#1478c7,#2bafff);color:#00101e;font-weight:800;padding:0 17px;cursor:pointer}
+.feed{padding:14px;margin-top:12px}.feedhead{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1.4px}.log{font-size:12px;color:#b9cbe0;margin-top:10px;max-height:150px;overflow:auto}.log div{padding:7px 0;border-top:1px solid #17253a}.time{color:#5d9dc9;margin-right:9px}
+.footer{color:#52657e;font-size:10px;text-align:center;margin-top:26px;letter-spacing:.5px}
+@media(min-width:720px){.agents{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{max-width:520px}.wrap{padding-top:34px}}@media(max-width:390px){.wrap{padding-left:13px;padding-right:13px}.pill{font-size:9px}.agent{padding:13px}.entry{flex-direction:column}.send{padding:12px!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="mark">M.</div><div><h1>PROJECT MAX</h1><div class="sub">PERSONAL COMMAND SYSTEM</div></div></div><div class="pill">● SYSTEM SHELL</div></header>
+<section class="hero"><div class="eyebrow">COMMAND // OVERVIEW</div><h2>Good evening, Parker.</h2><p>One command centre. Five specialist agents. Built to turn information into clear decisions and finished work.</p></section>
+<section class="stats"><div class="stat"><strong>05</strong><span>AGENT MODULES</span></div><div class="stat"><strong>01</strong><span>COMMAND CENTRE</span></div><div class="stat"><strong>—</strong><span>AI LINK</span></div></section>
+<div class="section"><h3>AGENT NETWORK</h3><small>SELECT A MODULE</small></div>
+<section class="agents">
+<button class="agent" data-agent="JARVIS"><div class="agenthead"><span class="agentname">◈ JARVIS</span><span class="status"><i class="dot"></i>CORE</span></div><p>Central command, task routing, priorities and approvals.</p></button>
+<button class="agent" data-agent="MARKETS"><div class="agenthead"><span class="agentname">⌁ MARKETS</span><span class="status"><i class="dot"></i>STANDBY</span></div><p>Market context, company updates and notable movements.</p></button>
+<button class="agent" data-agent="BUSINESS"><div class="agenthead"><span class="agentname">◇ BUSINESS</span><span class="status"><i class="dot"></i>STANDBY</span></div><p>Business ideas, sales, operations and opportunity research.</p></button>
+<button class="agent" data-agent="PERFORMANCE"><div class="agenthead"><span class="agentname">△ PERFORMANCE</span><span class="status"><i class="dot"></i>STANDBY</span></div><p>Goals, routines, execution and progress reviews.</p></button>
+<button class="agent" data-agent="RESEARCH"><div class="agenthead"><span class="agentname">⌕ RESEARCH</span><span class="status"><i class="dot"></i>STANDBY</span></div><p>Deep research, source checks and concise briefings.</p></button>
+</section>
+<section class="command"><h3>COMMAND INPUT</h3><p>Enter a command to test the dashboard interface. AI execution will be connected in a later build.</p><form class="entry" id="form"><input id="cmd" autocomplete="off" placeholder="Enter a command…" aria-label="Command"><button class="send" type="submit">SEND ↗</button></form></section>
+<section class="feed"><div class="feedhead"><span>ACTIVITY LOG</span><span id="clock">LOCAL TIME</span></div><div class="log" id="log"><div><span class="time">SYSTEM</span>MAX interface initialised. AI connection pending.</div></div></section>
+<div class="footer">PROJECT MAX · PRIVATE COMMAND INTERFACE · BUILD 001</div>
+</main>
+<script>
+const log=document.getElementById('log');function add(message){const row=document.createElement('div');const now=new Date();const stamp=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});const t=document.createElement('span');t.className='time';t.textContent=stamp;row.append(t,document.createTextNode(message));log.prepend(row)}
+document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>add(b.dataset.agent+' module selected. AI agent connection is not configured yet.')));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('cmd');const value=input.value.trim();if(!value)return;add('COMMAND RECEIVED: '+value+' — waiting for secure AI backend.');input.value=''});
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}tick();setInterval(tick,1000);
+</script>
+</body></html>
