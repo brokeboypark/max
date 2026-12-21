@@ -28,6 +28,20 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(saf
 .habitrow{padding:14px 0;border-bottom:1px solid #222}.habittop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .week{display:flex;gap:7px;margin-top:12px}.daydot{width:25px;height:25px;border-radius:50%;border:1px solid #383838;background:transparent;color:#777;font-size:9px;padding:0}.daydot.done{background:#eee;color:#111;border-color:#eee}
 .dataactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dataactions button{border:1px solid #333;background:#111;color:#ddd;border-radius:9px;padding:10px 12px;font-size:11px}.notice{font-size:11px;color:#777;line-height:1.5;margin-top:10px}
+.playercard{position:relative;overflow:hidden;margin:20px 0 12px;padding:18px;border:1px solid #393044;border-radius:19px;background:radial-gradient(circle at 92% 12%,rgba(167,139,250,.25),transparent 33%),linear-gradient(135deg,#211a2d 0%,#131019 52%,#0e0d12 100%);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.playercard:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(196,181,253,.1);border-radius:50%;right:-62px;top:-74px;box-shadow:0 0 0 18px rgba(196,181,253,.025),0 0 0 38px rgba(196,181,253,.018);pointer-events:none}
+.playerhead{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.playeravatar{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#c4b5fd,#7650b8);color:#17121f;font-weight:850;font-size:21px;box-shadow:0 6px 20px rgba(139,92,246,.22)}
+.playeridentity{display:flex;flex:1;flex-direction:column;gap:2px}.playeridentity .eyebrow{font-size:9px;color:#b6a5dc}.playeridentity strong{font-size:19px;letter-spacing:.8px}.playeridentity span{font-size:10px;color:#aaa2b5;letter-spacing:1px}
+.playeremblem{width:38px;height:38px;border:1px solid rgba(196,181,253,.35);border-radius:12px;display:grid;place-items:center;color:#d8caff;font-size:19px;background:rgba(196,181,253,.08)}
+.playerbottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;position:relative;z-index:1}.playerbottom span{font-size:10px;color:#a69bb7}.playerbottom strong{font-size:12px;color:#e7ddff}
+.unlockrow{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.unlockrow::-webkit-scrollbar{display:none}
+.unlock{flex:none;border:1px solid #302a3a;background:#15121b;border-radius:10px;padding:8px 10px;color:#777;font-size:10px;white-space:nowrap}.unlock.earned{border-color:#65518a;background:#211a2d;color:#e1d3ff}.unlock b{font-size:13px;margin-right:5px}
+.questcard{position:relative;overflow:hidden;border:1px solid #44345f;border-radius:18px;padding:17px;background:linear-gradient(130deg,rgba(48,34,73,.95),rgba(20,17,27,.98) 65%);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.questtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.questtag{font-size:9px;letter-spacing:1.5px;color:#c9b5f4}.questreward{font-size:10px;color:#e5d7ff;border:1px solid #665080;border-radius:7px;padding:5px 8px}.questtitle{font-size:20px;font-weight:700;letter-spacing:-.6px;margin:12px 0 3px}.questdesc{font-size:11px;color:#a9a0b7}.questbar{height:6px;background:#3a3047;border-radius:8px;overflow:hidden;margin-top:15px}.questbar i{height:100%;display:block;background:linear-gradient(90deg,#8b5cf6,#d8c6ff);border-radius:8px;transition:width .35s}.questfoot{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#b5a9c8}
+.metric,.xpbox,.card{transition:transform .18s,border-color .18s,box-shadow .18s}
+.task:active,.tab:active{transform:scale(.985)}
+@media(min-width:600px){.playercard,.questcard{padding:22px}.playeravatar{width:56px;height:56px}}
 .missiontrack{height:4px;background:#302c39;border-radius:8px;overflow:hidden;margin-top:9px}.missiontrack i{height:100%;display:block;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);border-radius:8px}.missionmeta{display:flex;justify-content:space-between;gap:8px;color:#817c8b;font-size:10px;margin-top:6px}.weekstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.weekstat{background:#111016;border:1px solid #282431;border-radius:10px;padding:10px}.weekstat strong{display:block;font-size:20px}.weekstat span{font-size:9px;letter-spacing:.7px;color:#85808e;text-transform:uppercase}.weekbars{display:flex;align-items:end;gap:7px;height:76px}.weekbarcol{display:flex;flex:1;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.weekbar{width:100%;max-width:24px;min-height:3px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#c4b5fd,#7650b8)}.weekbarcol span{font-size:9px;color:#777}
 
 /* MAX visual refresh · Command Centre */
@@ -86,7 +100,9 @@ nav{background:rgba(9,8,13,.91);border-top-color:#272331}
 <section class="view active" id="today">
 <div class="eyebrow">MAX / COMMAND CENTRE</div><h1 id="greeting">Today.</h1><p class="sub" id="todaySub">Plan with intent. Finish what matters.</p>
 <div class="commandgrid"><div class="metric"><strong id="completionMetric">0%</strong><span>Daily completion</span></div><div class="metric"><strong id="remainingMetric">0</strong><span>Tasks remaining</span></div></div>
-<div class="xpbox"><div class="xphead"><strong id="levelLabel">LEVEL 1</strong><span id="xpLabel">0 XP</span></div><div class="xpbar"><i id="xpFill" style="width:0%"></i></div><div class="xpcaption"><span id="xpHint">Every completed step counts.</span><span id="xpNext">100 XP to next level</span></div></div>
+<div class="xpbox"><div class="xphead"><strong id="levelLabel">LEVEL 1</strong><span id="xpLabel">0 XP</span></div><div class="xpbar"><i id="xpFill" style="width:0%"></i></div><div class="xpcaption"><span id="xpHint">Earn XP through real progress.</span><span id="xpNext">100 XP to next level</span></div></div>
+<div class="playercard"><div class="playerhead"><div class="playeravatar">M</div><div class="playeridentity"><div class="eyebrow">PLAYER PROFILE</div><strong id="playerRank">ROOKIE</strong><span id="playerLevel">LEVEL 1 · MAX MEMBER</span></div><div class="playeremblem" id="playerEmblem">✦</div></div><div class="playerbottom"><span>YOUR NEXT UNLOCK</span><strong id="playerProgress">100 XP TO LEVEL 2</strong></div><div class="missiontrack"><i id="playerProgressBar" style="width:0%"></i></div><div class="unlockrow" id="achievementBadges"></div></div>
+<div class="questcard"><div class="questtop"><span class="questtag">TODAY’S MAIN QUEST</span><span class="questreward">+25 XP</span></div><div class="questtitle" id="questTitle">Finish three tasks</div><div class="questdesc" id="questDesc">Three focused finishes. No busywork required.</div><div class="questbar"><i id="questFill" style="width:0%"></i></div><div class="questfoot"><span id="questProgress">0 / 3 completed</span><span id="questStatus">IN PROGRESS</span></div></div>
 <div class="sectiontop"><h2>Top priorities</h2><span class="count">MAX 3</span></div><div id="priorityList"></div>
 <div class="progress" id="dayProgress" aria-label="Daily task progress"></div>
 <div class="sectiontop"><h2>Today's focus</h2><span class="count" id="todayCount">0 / 0</span></div>
@@ -155,7 +171,22 @@ document.querySelectorAll('[data-hdelete]').forEach(b=>b.onclick=()=>{state.habi
 $('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
 $('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
 document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
-renderWeekly();renderBattle();
+renderWeekly();renderBattle();renderIdentity(todays,done);
+}
+function renderIdentity(todays,done){
+ const xp=Number(state.xp)||0,level=Math.floor(xp/100)+1,within=xp%100;
+ const ranks=[['ROOKIE',0],['CONTENDER',250],['CHALLENGER',600],['ELITE',1200],['CHAMPION',2000],['MASTER',3500],['LEGEND',5500],['UNREAL',8000]];
+ let ri=0;ranks.forEach((r,i)=>{if(xp>=r[1])ri=i});
+ $('playerRank').textContent=ranks[ri][0];$('playerLevel').textContent='LEVEL '+level+' · MAX MEMBER';
+ $('playerEmblem').textContent=['✦','◈','⬟','✧','♛','⬢','✪','✹'][ri];
+ $('playerProgress').textContent=(100-within)+' XP TO LEVEL '+(level+1);$('playerProgressBar').style.width=within+'%';
+ const totalDone=state.tasks.filter(t=>t.done).length,habitTotal=state.habits.reduce((n,h)=>n+Object.values(h.checks||{}).filter(Boolean).length,0);
+ const badges=[['✓','FIRST FINISH',totalDone>=1],['Ⅱ','TEN FINISHES',totalDone>=10],['◷','HABIT BUILDER',habitTotal>=7],['✎','REFLECTOR',state.entries.length>=1],['◎','GOAL SETTER',state.goals.length>=1],['✦','100 XP CLUB',xp>=100]];
+ $('achievementBadges').innerHTML=badges.map(b=>'<span class="unlock '+(b[2]?'earned':'')+'"><b>'+b[0]+'</b>'+b[1]+'</span>').join('');
+ const questDone=Math.min(done,3),cleared=done>=3;
+ $('questTitle').textContent=cleared?'Main quest cleared':'Finish three tasks';
+ $('questDesc').textContent=cleared?'You showed up and got it done. Your next mission awaits.':'Three focused finishes. No busywork required.';
+ $('questFill').style.width=(questDone/3*100)+'%';$('questProgress').textContent=questDone+' / 3 completed';$('questStatus').textContent=cleared?'CLEARED':'IN PROGRESS';
 }
 function renderWeekly(){
  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
