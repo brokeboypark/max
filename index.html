@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909"><title>MAX</title>
+<meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MAX"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg"><title>MAX</title>
 <style>
 :root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:#242424;--ink:#f4f4f4;--muted:#777;--soft:#aaa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -17,8 +17,16 @@ h1{font-size:35px;letter-spacing:-1.8px;line-height:1.08;margin:9px 0 7px;font-w
 .addrow{display:flex;gap:8px;margin-top:16px}.field{width:100%;min-width:0;background:#111;border:1px solid #252525;border-radius:10px;padding:12px 13px;color:#eee;outline:none}.field:focus{border-color:#666}.add{border:1px solid #eee;background:#eee;color:#111;border-radius:10px;padding:0 17px;font-weight:650}
 .card{background:var(--panel);border:1px solid #202020;border-radius:15px;padding:17px;margin-top:12px}.journalbox{width:100%;min-height:170px;resize:vertical;background:transparent;border:0;color:#eee;outline:0;font-size:14px;line-height:1.6}.save{background:#eee;color:#111;border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:650}.entry{padding:15px 0;border-bottom:1px solid #222}.entrydate{font-size:10px;color:#777;letter-spacing:1px;margin-bottom:6px}.entrytext{font-size:13px;white-space:pre-wrap;color:#ccc}
 .goal{padding:16px 0;border-bottom:1px solid #222}.goalhead{display:flex;justify-content:space-between;gap:12px;font-size:14px}.goalbar{height:3px;background:#292929;margin-top:12px;border-radius:4px;overflow:hidden}.goalbar i{display:block;height:100%;background:#eee}.goalactions{display:flex;justify-content:space-between;align-items:center;margin-top:9px}.smallbtn{background:none;border:1px solid #333;color:#aaa;border-radius:7px;padding:5px 9px;font-size:11px}
-nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,9,.94);backdrop-filter:blur(18px);border-top:1px solid #202020;display:flex;justify-content:center;z-index:5}.navinner{width:min(100%,620px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.tab{border:0;background:none;color:#666;padding:8px 3px;font-size:10px;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:5px}.tab .ico{font-size:17px;line-height:1}.tab.active{color:#f4f4f4}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,9,.94);backdrop-filter:blur(18px);border-top:1px solid #202020;display:flex;justify-content:center;z-index:5}.navinner{width:min(100%,620px);display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.tab{border:0;background:none;color:#666;padding:8px 3px;font-size:10px;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:5px}.tab .ico{font-size:17px;line-height:1}.tab.active{color:#f4f4f4}
 .view{display:none}.view.active{display:block}.quiet{color:#777;font-size:12px;margin-top:14px}
+.commandgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
+.metric{background:#111;border:1px solid #222;border-radius:13px;padding:14px}
+.metric strong{display:block;font-size:24px;font-weight:600;letter-spacing:-1px}.metric span{font-size:10px;color:#777;letter-spacing:1px;text-transform:uppercase}
+.priority{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #202020;font-size:13px}
+.star{background:none;border:0;color:#777;font-size:16px;padding:3px}.star.on{color:#eee}
+.habitrow{padding:14px 0;border-bottom:1px solid #222}.habittop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.week{display:flex;gap:7px;margin-top:12px}.daydot{width:25px;height:25px;border-radius:50%;border:1px solid #383838;background:transparent;color:#777;font-size:9px;padding:0}.daydot.done{background:#eee;color:#111;border-color:#eee}
+.dataactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dataactions button{border:1px solid #333;background:#111;color:#ddd;border-radius:9px;padding:10px 12px;font-size:11px}.notice{font-size:11px;color:#777;line-height:1.5;margin-top:10px}
 @media(min-width:600px){.app{padding-left:30px;padding-right:30px}main{padding-top:48px}}
 </style></head>
 <body><div class="app">
@@ -26,6 +34,8 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(saf
 <main>
 <section class="view active" id="today">
 <div class="eyebrow">YOUR SPACE</div><h1 id="greeting">Today.</h1><p class="sub" id="todaySub">A clear head. A clear plan.</p>
+<div class="commandgrid"><div class="metric"><strong id="completionMetric">0%</strong><span>Daily completion</span></div><div class="metric"><strong id="remainingMetric">0</strong><span>Tasks remaining</span></div></div>
+<div class="sectiontop"><h2>Top priorities</h2><span class="count">MAX 3</span></div><div id="priorityList"></div>
 <div class="progress" id="dayProgress" aria-label="Daily task progress"></div>
 <div class="sectiontop"><h2>Today's focus</h2><span class="count" id="todayCount">0 / 0</span></div>
 <div class="tasklist" id="todayTasks"></div>
@@ -38,6 +48,7 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(saf
 <div class="sectiontop"><h2>All tasks</h2><span class="count" id="allCount"></span></div><div class="tasklist" id="allTasks"></div>
 <div class="addrow"><input class="field" id="taskInput" placeholder="Add a task…" maxlength="100"><button class="add" id="taskAdd">Add</button></div>
 </section>
+<section class="view" id="habits"><div class="eyebrow">SHOW UP DAILY</div><h1>Habits.</h1><p class="sub">Consistency beats intensity.</p><div class="sectiontop"><h2>Your habits</h2><span class="count" id="habitCount"></span></div><div id="habitList"></div><div class="addrow"><input class="field" id="habitInput" placeholder="Add a daily habit…" maxlength="60"><button class="add" id="habitAdd">Add</button></div><p class="quiet">Tap a day to mark it complete. Your week resets automatically.</p></section>
 <section class="view" id="journal">
 <div class="eyebrow">THINK CLEARLY</div><h1>Journal.</h1><p class="sub">Keep a record of what matters.</p>
 <div class="card"><textarea class="journalbox" id="journalInput" placeholder="Write something worth remembering…"></textarea><button class="save" id="journalSave">Save entry</button></div>
@@ -48,17 +59,19 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(saf
 <div class="sectiontop"><h2>Your goals</h2><span class="count" id="goalCount"></span></div><div id="goalList"></div>
 <div class="addrow"><input class="field" id="goalInput" placeholder="Add a goal…" maxlength="80"><button class="add" id="goalAdd">Add</button></div>
 <p class="quiet">Progress is updated manually. No imaginary productivity metrics.</p>
+<div class="sectiontop"><h2>Your data</h2><span class="count">BACKUP</span></div><div class="card"><p class="sub">Safari and the Home Screen app keep separate data on iPhone. Export here, then import the file in the other version to copy your MAX data.</p><div class="dataactions"><button id="exportData">Export backup</button><button id="importTrigger">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="notice">Keep a backup somewhere safe. Importing replaces the data in the version you are currently using.</p></div>
 </section>
 </main></div>
 <nav><div class="navinner">
 <button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
 <button class="tab" data-view="tasks"><span class="ico">☷</span>Tasks</button>
+<button class="tab" data-view="habits"><span class="ico">◷</span>Habits</button>
 <button class="tab" data-view="journal"><span class="ico">✎</span>Journal</button>
 <button class="tab" data-view="goals"><span class="ico">◎</span>Goals</button>
 </div></nav>
 <script>
 const $=id=>document.getElementById(id),key='max_personal_v1';
-let state={tasks:[],entries:[],goals:[]};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+let state={tasks:[],entries:[],goals:[],habits:[]};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
 const persist=()=>localStorage.setItem(key,JSON.stringify(state));
 const todayKey=()=>new Date().toLocaleDateString('en-CA');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,9 +79,14 @@ $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',m
 $('greeting').textContent=new Date().getHours()<12?'Morning.':new Date().getHours()<18?'Afternoon.':'Evening.';
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));render()});
 function addTask(v){v=v.trim();if(!v)return;state.tasks.unshift({id:Date.now()+Math.random(),name:v,done:false,date:todayKey()});persist();render()}
-function taskHTML(t){return '<div class="task '+(t.done?'done':'')+'"><button class="check" data-check="'+t.id+'">'+(t.done?'✓':'')+'</button><span class="taskname">'+esc(t.name)+'</span><button class="delete" aria-label="Delete task" data-delete="'+t.id+'">×</button></div>'}
-function bindTasks(){document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>String(x.id)===b.dataset.check);if(t)t.done=!t.done;persist();render()});document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{state.tasks=state.tasks.filter(x=>String(x.id)!==b.dataset.delete);persist();render()})}
-function render(){const todays=state.tasks.filter(t=>t.date===todayKey()),done=todays.filter(t=>t.done).length;$('todayCount').textContent=done+' / '+todays.length;$('todayTasks').innerHTML=todays.length?todays.map(taskHTML).join(''):'<div class="empty">Nothing on the list. Add your first priority.</div>';$('allTasks').innerHTML=state.tasks.length?state.tasks.map(taskHTML).join(''):'<div class="empty">Your task list is clear.</div>';$('allCount').textContent=state.tasks.length+' TOTAL';$('dayProgress').innerHTML=Array.from({length:Math.max(1,Math.min(24,todays.length||8))},(_,i)=>'<i class="'+(i<done?'done':'')+'"></i>').join('');bindTasks();
+function taskHTML(t){return '<div class="task '+(t.done?'done':'')+'"><button class="check" data-check="'+t.id+'">'+(t.done?'✓':'')+'</button><span class="taskname">'+esc(t.name)+'</span><button class="star '+(t.priority?'on':'')+'" aria-label="Toggle priority" data-priority="'+t.id+'">★</button><button class="delete" aria-label="Delete task" data-delete="'+t.id+'">×</button></div>'}
+function bindTasks(){document.querySelectorAll('[data-priority]').forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>String(x.id)===b.dataset.priority);if(!t)return;const n=state.tasks.filter(x=>x.date===todayKey()&&x.priority&&String(x.id)!==b.dataset.priority).length;if(!t.priority&&n>=3){alert('Keep it to three priorities.');return}t.priority=!t.priority;persist();render()});document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>String(x.id)===b.dataset.check);if(t)t.done=!t.done;persist();render()});document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{state.tasks=state.tasks.filter(x=>String(x.id)!==b.dataset.delete);persist();render()})}
+function render(){const todays=state.tasks.filter(t=>t.date===todayKey()),done=todays.filter(t=>t.done).length;$("completionMetric").textContent=(todays.length?Math.round(done/todays.length*100):0)+'%';$("remainingMetric").textContent=String(todays.length-done);const p=todays.filter(t=>t.priority);$("priorityList").innerHTML=p.length?p.map((t,i)=>'<div class="priority"><span>0'+(i+1)+'</span><span>'+esc(t.name)+'</span></div>').join(''):'<div class="empty">Star up to three tasks below to set your priorities.</div>';$('todayCount').textContent=done+' / '+todays.length;$('todayTasks').innerHTML=todays.length?todays.map(taskHTML).join(''):'<div class="empty">Nothing on the list. Add your first priority.</div>';$('allTasks').innerHTML=state.tasks.length?state.tasks.map(taskHTML).join(''):'<div class="empty">Your task list is clear.</div>';$('allCount').textContent=state.tasks.length+' TOTAL';$('dayProgress').innerHTML=Array.from({length:Math.max(1,Math.min(24,todays.length||8))},(_,i)=>'<i class="'+(i<done?'done':'')+'"></i>').join('');bindTasks();
+const weekDays=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)+i);return d});
+$('habitList').innerHTML=state.habits.length?state.habits.map(q=>'<div class="habitrow"><div class="habittop"><span>'+esc(q.name)+'</span><button class="delete" data-hdelete="'+q.id+'">×</button></div><div class="week">'+weekDays.map((d,i)=>{const k=d.toLocaleDateString('en-CA');return '<button class="daydot '+(q.checks[k]?'done':'')+'" data-habit="'+q.id+'" data-day="'+k+'">'+['M','T','W','T','F','S','S'][i]+'</button>'}).join('')+'</div></div>').join(''):'<div class="empty">Start with one small habit you can repeat.</div>';
+$('habitCount').textContent=state.habits.length+' TRACKED';
+document.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{const q=state.habits.find(x=>String(x.id)===b.dataset.habit);q.checks[b.dataset.day]=!q.checks[b.dataset.day];persist();render()});
+document.querySelectorAll('[data-hdelete]').forEach(b=>b.onclick=()=>{state.habits=state.habits.filter(x=>String(x.id)!==b.dataset.hdelete);persist();render()});
 $('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
 $('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
 document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
@@ -78,5 +96,11 @@ $('taskAdd').onclick=()=>{addTask($('taskInput').value);$('taskInput').value=''}
 function saveEntry(text){text=text.trim();if(!text)return;state.entries.unshift({date:new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}),text});persist();render()}
 $('saveNote').onclick=()=>{saveEntry($('quickNote').value);$('quickNote').value=''};$('journalSave').onclick=()=>{saveEntry($('journalInput').value);$('journalInput').value=''};
 $('goalAdd').onclick=()=>{const v=$('goalInput').value.trim();if(!v)return;state.goals.unshift({id:Date.now()+Math.random(),name:v,progress:0});$('goalInput').value='';persist();render()};$('goalInput').onkeydown=e=>{if(e.key==='Enter')$('goalAdd').click()};
+$('habitAdd').onclick=()=>{const v=$('habitInput').value.trim();if(!v)return;state.habits.unshift({id:Date.now()+Math.random(),name:v,checks:{}});$('habitInput').value='';persist();render()};
+$('habitInput').onkeydown=e=>{if(e.key==='Enter')$('habitAdd').click()};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MAX-backup-'+todayKey()+'.json';a.click();URL.revokeObjectURL(url)};
+$('importTrigger').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.entries)||!Array.isArray(data.goals))throw new Error();if(!confirm('Replace this MAX version with the backup?'))return;state={tasks:data.tasks,entries:data.entries,goals:data.goals,habits:Array.isArray(data.habits)?data.habits:[]};persist();render();alert('Backup imported.')}catch(err){alert('Backup file could not be read.')}e.target.value=''};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 render();
 </script></body></html>
