@@ -740,6 +740,113 @@ nav{position:sticky;top:0;bottom:auto;z-index:20;padding:0 0 12px;background:lin
 .app{padding-top:72px}
 nav{position:fixed;top:0;left:0;right:0;padding:8px 16px;background:rgba(8,10,18,.94);backdrop-filter:blur(18px);border-bottom:1px solid #293650}
 .navinner{max-width:1076px;margin:auto}
+
+/* MAX — mobile-first social productivity experience */
+:root{--bg:#080b12;--surface:#121a27;--surface2:#192536;--line:#28384c;--ink:#f5f7fb;--muted:#8998ad;--accent:#b6f36a}
+body{background:#080b12;color:#f5f7fb}
+.app{max-width:1160px;padding:0 20px 100px}
+header{height:72px;border:0;padding:0 2px}
+.brand-symbol{width:38px;height:38px;border-radius:13px;background:#b6f36a;color:#10170a;box-shadow:0 5px 18px #b6f36a24}
+.brand-caption{font-size:8px;letter-spacing:1.7px}
+.header-live{background:#121c2a;border:1px solid #26364a;border-radius:99px;padding:8px 11px;font-size:8px}
+main{padding:10px 0 35px}.view{max-width:100%}
+.view.active{animation:max-enter .22s ease-out}@keyframes max-enter{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}
+.today-mast{display:flex;align-items:center;justify-content:space-between;border:0;margin:0;padding:12px 0 16px}
+.today-mast .eyebrow{font-size:9px;letter-spacing:2px;color:#a8bbd3}
+.today-mast h1{font-size:clamp(40px,8vw,60px);letter-spacing:-3px;margin:5px 0 0}
+.today-mast .sub{display:none}.mast-chip{display:none}
+.today-hero{margin:0 0 16px}
+.today-hero .questcard{min-height:230px;border:0;border-radius:24px;padding:23px;background:radial-gradient(circle at 90% 15%,#b6f36a26,transparent 33%),linear-gradient(130deg,#1b382b,#152a2a 48%,#18243b);box-shadow:0 15px 38px #0004}
+.questtag{font-size:9px;letter-spacing:1.7px}.questreward{background:#b6f36a;color:#11180c;border:0;border-radius:99px;padding:7px 10px;font-weight:900}
+.today-hero .questtitle{font-size:clamp(32px,7vw,48px);line-height:1.02;letter-spacing:-2px;max-width:440px;margin:20px 0 9px}
+.today-hero .questdesc{font-size:13px;color:#c4d0c8}
+.questbar{background:#ffffff24;height:6px;border-radius:9px}.questbar i{background:#b6f36a;border-radius:9px}
+.questfoot{font-size:9px;letter-spacing:1px}
+.max-home-shell{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:16px;align-items:start}
+.max-home-feed,.max-home-rail{display:flex;flex-direction:column;gap:15px;min-width:0}
+.max-card{background:#111a27;border:1px solid #26364b;border-radius:21px;padding:17px;min-width:0}
+.max-card-heading,.feed-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.max-card-heading{margin-bottom:14px}.max-card-heading h2,.feed-section-heading h2{font-size:21px;letter-spacing:-.8px;margin:4px 0 0}
+.max-card-heading .eyebrow,.feed-section-heading .eyebrow{font-size:8px;letter-spacing:1.8px;color:#9db0c8}
+.max-live-pill{font-size:8px;letter-spacing:1px;border:1px solid #344b3a;border-radius:99px;padding:6px 9px;color:#c5efa1}
+.max-live-pill i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#b6f36a;margin-right:5px}
+.feed-section-heading{padding:4px 2px 0}.feed-date{font-size:8px;color:#77869c;letter-spacing:1px}
+.max-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.max-shortcuts button{min-width:0;border:1px solid #25354a;background:#111a27;border-radius:17px;padding:12px 5px 11px;color:#f5f7fb;display:flex;align-items:center;flex-direction:column;gap:5px}
+.shortcut-icon{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#25372b;color:#c5f28c}
+.goal-icon{background:#252d48;color:#a9bbff}.trophy-icon{background:#3a2e25;color:#ffd19b}.journal-icon{background:#322947;color:#d6baff}
+.max-shortcuts b{font-size:10px}.max-shortcuts small{font-size:8px;color:#8190a6;white-space:nowrap}
+.max-work-card .sectiontop{margin:15px 0 10px;border:0;padding:0}
+.max-work-card .sectiontop h2{font-size:13px}
+.max-work-card #priorityList{display:flex;flex-direction:column;gap:5px}
+.max-work-card #todayTasks{display:flex;flex-direction:column;gap:4px}
+.max-work-card .task{background:#182435;border:1px solid #26374c;border-radius:13px;padding:13px 10px;margin:0}
+.max-work-card .priority{background:#182435;border-radius:11px;padding:10px}
+.max-work-card .addrow{display:flex;gap:8px;margin-top:12px}
+.max-work-card .field{background:#0b121d;border:1px solid #2b3b50;border-radius:13px}
+.max-work-card .add,.max-work-card .save,.focusprimary{background:#b6f36a;color:#11180c;border-radius:12px;font-weight:900}
+#dayProgress{margin:13px 0;background:#25354a;border-radius:8px}
+#dayProgress i.done{background:#b6f36a}
+.player-strip,.dash-overview{margin:0}.playercard{background:linear-gradient(145deg,#1c3028,#172235)!important;border:1px solid #385443!important;border-radius:17px!important;padding:15px!important}
+.playeravatar{background:#b6f36a!important;color:#11180c!important;border-radius:13px!important}
+.playeridentity .eyebrow{color:#a8bbce}
+.dash-overview{background:transparent;border:0;padding:0}.overview-label{font-size:8px;letter-spacing:1.5px;color:#92a1b6}
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.commandgrid{gap:8px}
+.metric{background:#1a2638;border:1px solid #2a3b51;border-radius:15px;padding:13px;min-height:82px}
+.metric strong{font-size:28px}.metric span{font-size:9px;color:#9baac0}
+.xpbox{grid-column:1/-1;background:#1a2638;border:1px solid #2a3b51;border-radius:15px}
+.xpbar{background:#2d3c50}.xpbar i{background:#b6f36a}
+#focusPanel{margin:0;background:linear-gradient(145deg,#1b2d40,#172235);border:1px solid #34485f;border-radius:18px;padding:17px}
+.focustime{font-size:65px;letter-spacing:-4px}
+.focusprimary{background:#b6f36a!important;color:#10170b!important}
+.focussecondary,.focusmode{border-radius:10px}
+#weeklyCard,.max-recap-card .card{background:#182435;border:1px solid #2b3b50;border-radius:15px;padding:13px}
+.max-recap-card .sectiontop{margin:8px 0 10px}.max-recap-card .sectiontop h2{font-size:12px}
+.max-recap-card .journalbox{min-height:90px}
+.max-recap-card .save{margin-top:8px}
+.max-pulse-list{display:flex;flex-direction:column}
+.pulse-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #253448}
+.pulse-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:11px;background:#24352a;color:#c1f18b}
+.pulse-item b{font-size:11px}.pulse-item p{font-size:10px;color:#9baac0;margin:3px 0 0;overflow-wrap:anywhere}
+.pulse-item time{margin-left:auto;font-size:8px;color:#718198;white-space:nowrap}
+.pulse-empty{padding:17px 5px;text-align:center}.pulse-empty>span{font-size:24px;color:#b6f36a}.pulse-empty b{display:block;margin:8px 0 4px;font-size:13px}.pulse-empty p{max-width:290px;margin:auto;color:#8e9db2;font-size:10px;line-height:1.6}
+.profile-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.profile-shortcuts button{background:#172335;border:1px solid #2a3b51;color:#e8edf5;border-radius:12px;padding:13px;text-align:left;font-size:11px}
+.profile-shortcuts span{float:right;color:#b6f36a}
+nav{position:fixed;z-index:50;bottom:0;top:auto;left:0;right:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0c121deF;border:0;border-top:1px solid #26364a;backdrop-filter:blur(22px)}
+.navinner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.tab{min-width:0;min-height:48px;flex:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:13px;background:transparent;color:#8090a6;font-size:8px;padding:5px 2px}
+.tab .ico{font-size:19px;line-height:1}.tab b{font-size:8px;font-weight:700}
+.tab.active{background:#1d2b3b;color:#c4f28d;box-shadow:inset 0 0 0 1px #3a523a}
+.tab.create-tab .ico{width:34px;height:27px;display:grid;place-items:center;border-radius:9px;background:#b6f36a;color:#10170b;font-size:22px;font-weight:900}
+.tab.create-tab.active{background:transparent;box-shadow:none;color:#c4f28d}
+#quests>h1,#tasks>h1,#habits>h1,#journal>h1,#goals>h1,#battle>h1{font-size:clamp(45px,10vw,70px);letter-spacing:-4px}
+#quests .questhero,#battle>.card:first-of-type{border-radius:23px;padding:23px;background:linear-gradient(130deg,#1b382b,#18243b);border:1px solid #3b5944}
+#dailyQuestBoard,#customQuestBoard,#battle #challengeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dailyQuestBoard .card,#customQuestBoard .card,#battle #challengeList .card{margin:0;border-radius:16px;background:#141f2e;border:1px solid #2a3b50}
+#tasks .task,#habits .habitrow,#goals .goal,#journal .entry{background:#141f2e;border:1px solid #2a3b50;border-radius:15px;margin:8px 0;padding:14px}
+#journal .card{background:#141f2e;border:1px solid #2a3b50;border-radius:19px;padding:17px}
+#trophies .badge-card{background:#141f2e;border:1px solid #2a3b50;border-radius:15px}
+#battle .profile-shortcuts{margin:18px 0}
+@media(max-width:760px){
+ .app{padding:0 15px 100px}.max-home-shell{display:flex;flex-direction:column;gap:12px}
+ .max-home-feed,.max-home-rail{width:100%;gap:12px}
+ .today-mast{padding-top:8px}.today-mast h1{font-size:49px}
+ .today-hero .questcard{min-height:218px;padding:20px;border-radius:21px}
+ .max-card{padding:14px;border-radius:18px}
+ .max-shortcuts{gap:6px}.max-shortcuts button{padding:10px 2px;border-radius:14px}.shortcut-icon{width:34px;height:34px}
+ .max-shortcuts b{font-size:9px}.max-shortcuts small{font-size:7px}
+ .max-home-rail{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ .max-profile-card,.max-momentum-card{grid-column:1/-1}
+ .max-focus-card,.max-recap-card{min-width:0}
+ #focusPanel{padding:13px 10px}.focustime{font-size:46px;letter-spacing:-3px}
+ .focusfoot{font-size:8px;gap:4px}.focusactions button{font-size:10px;padding:10px 8px}
+ .max-recap-card .sectiontop h2{font-size:11px}
+ #dailyQuestBoard,#customQuestBoard,#battle #challengeList{grid-template-columns:1fr}
+}
+@media(max-width:390px){.max-home-rail{display:flex}.max-card-heading h2{font-size:19px}.pulse-item time{font-size:7px}}
+@media(min-width:900px){.app{max-width:1160px}.max-home-shell{grid-template-columns:minmax(0,1.5fr) minmax(300px,.75fr)}}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
@@ -1035,38 +1142,51 @@ drawFocus();
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 
-/* Recompose Today into two genuinely different workspaces. */
-(function buildNewHome(){
- const root=document.getElementById('today'); if(!root||root.dataset.rebuilt==='13')return;
- const mast=root.querySelector('.today-mast'),hero=root.querySelector('.today-hero'),player=root.querySelector('.player-strip'),overview=root.querySelector('.dash-overview'),focus=root.querySelector('#focusPanel');
- const heads=[...root.querySelectorAll('.sectiontop')],priorities=heads[0],todayHead=heads[1],weeklyHead=heads[2],noteHead=heads[3];
- const priorityList=root.querySelector('#priorityList'),progress=root.querySelector('#dayProgress'),todayTasks=root.querySelector('#todayTasks'),todayAdd=root.querySelector('#todayAdd')?.parentElement,weekly=root.querySelector('#weeklyCard'),note=root.querySelector('#quickNote')?.closest('.card');
- const grid=document.createElement('div');grid.className='home-grid';
- const main=document.createElement('div');main.className='home-main';
- const aside=document.createElement('div');aside.className='home-aside';
- const work=document.createElement('section');work.className='home-panel';
- [priorities,priorityList,progress,todayHead,todayTasks,todayAdd].forEach(n=>{if(n)work.append(n)});
- main.append(work);
- const weeklyPanel=document.createElement('section');weeklyPanel.className='home-panel';if(weeklyHead)weeklyPanel.append(weeklyHead);if(weekly)weeklyPanel.append(weekly);
- const notePanel=document.createElement('section');notePanel.className='home-panel';if(noteHead)notePanel.append(noteHead);if(note)notePanel.append(note);
- [player,overview,focus,weeklyPanel,notePanel].forEach(n=>{if(n)aside.append(n)});
- grid.append(main,aside);
- root.replaceChildren(mast,hero,grid);root.dataset.rebuilt='13';
-})();
 
-
-/* Recompose the home screen into a work queue and command rail. */
-(function reframeMAX(){
- const $=id=>document.getElementById(id),today=$('today'),grid=today?.querySelector('.home-grid');
- if(grid){
-  const main=grid.querySelector('.home-main'),aside=grid.querySelector('.home-aside'),work=main?.querySelector('.home-panel');
-  const panel=(parent,nodes,cls)=>{const el=document.createElement('section');el.className=cls;nodes.forEach(n=>n&&el.append(n));parent.append(el)};
-  if(work){const heads=[...work.querySelectorAll('.sectiontop')],nodes=[heads[0],$('priorityList'),$('dayProgress'),heads[1],$('todayTasks'),$('todayAdd')?.parentElement];work.replaceChildren();const label=document.createElement('div');label.className='eyebrow';label.textContent='EXECUTION QUEUE';work.append(label);const heading=document.createElement('h2');heading.textContent='Today’s work';heading.style.cssText='font-size:25px;margin:7px 0 17px;letter-spacing:-1px';work.append(heading);panel(work,nodes,'work-queue')}
-  if(aside){const player=aside.querySelector('.player-strip'),overview=aside.querySelector('.dash-overview'),focus=$('focusPanel'),weekly=aside.querySelector('.home-panel:nth-of-type(2)'),note=aside.querySelector('.home-panel:nth-of-type(3)');aside.replaceChildren();panel(aside,[player],'profile-panel');panel(aside,[overview],'momentum-panel');panel(aside,[focus],'focus-panel-wrap');panel(aside,[weekly,note],'recap-panel')}
+/* MAX SOCIAL-PRODUCTIVITY APP SHELL — structure, navigation and content */
+(function launchMAXShell(){
+ const $=id=>document.getElementById(id),root=$('today');
+ if(!root||root.dataset.shellVersion==='2')return;
+ const mast=root.querySelector('.today-mast'),hero=root.querySelector('.today-hero'),player=root.querySelector('.player-strip'),overview=root.querySelector('.dash-overview'),focus=$('focusPanel');
+ const heads=[...root.querySelectorAll('.sectiontop')],priorityHead=heads[0],todayHead=heads[1],weeklyHead=heads[2],noteHead=heads[3];
+ const priority=$('priorityList'),progress=$('dayProgress'),tasks=$('todayTasks'),add=$('todayAdd')?.parentElement,weekly=$('weeklyCard'),note=$('quickNote')?.closest('.card');
+ const shell=document.createElement('div');shell.className='max-home-shell';
+ const feed=document.createElement('div');feed.className='max-home-feed';
+ const rail=document.createElement('aside');rail.className='max-home-rail';
+ const quick=document.createElement('div');quick.className='max-shortcuts';quick.innerHTML='<button data-shortcut="habits"><span class="shortcut-icon habit-icon">◉</span><b>Habits</b><small id="shortcutHabits">Build streaks</small></button><button data-shortcut="goals"><span class="shortcut-icon goal-icon">◎</span><b>Goals</b><small>Long game</small></button><button data-shortcut="trophies"><span class="shortcut-icon trophy-icon">✦</span><b>Badges</b><small>Unlock more</small></button><button data-shortcut="journal"><span class="shortcut-icon journal-icon">＋</span><b>Create</b><small>Capture a thought</small></button>';
+ const heading=document.createElement('div');heading.className='feed-section-heading';heading.innerHTML='<div><span class="eyebrow">YOUR WORLD</span><h2>Keep your momentum.</h2></div><span class="feed-date" id="feedDate"></span>';
+ const work=document.createElement('section');work.className='max-card max-work-card';
+ const workHead=document.createElement('div');workHead.className='max-card-heading';workHead.innerHTML='<div><span class="eyebrow">THE DAILY DROP</span><h2>Make today count.</h2></div><span class="max-live-pill"><i></i> LIVE</span>';
+ [workHead,priorityHead,priority,progress,todayHead,tasks,add].forEach(n=>n&&work.append(n));
+ const pulse=document.createElement('section');pulse.className='max-card max-pulse-card';pulse.innerHTML='<div class="max-card-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Recent wins.</h2></div><span class="pulse-symbol">↗</span></div><div id="maxPulse" class="max-pulse-list"></div>';
+ feed.append(mast,hero,quick,heading,work,pulse);
+ const profile=document.createElement('section');profile.className='max-card max-profile-card';profile.append(player);
+ const momentum=document.createElement('section');momentum.className='max-card max-momentum-card';momentum.append(overview);
+ const focusCard=document.createElement('section');focusCard.className='max-card max-focus-card';focusCard.append(focus);
+ const recap=document.createElement('section');recap.className='max-card max-recap-card';[weeklyHead,weekly,noteHead,note].forEach(n=>n&&recap.append(n));
+ rail.append(profile,momentum,focusCard,recap);shell.append(feed,rail);
+ root.replaceChildren(shell);root.dataset.shellVersion='2';
+ const date=$('feedDate');if(date)date.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
+ document.querySelectorAll('[data-shortcut]').forEach(btn=>btn.onclick=()=>{const target=btn.dataset.shortcut;document.querySelector('.tab[data-view="'+target+'"]')?.click()});
+ const nav=document.querySelector('.navinner');
+ if(nav){
+  nav.innerHTML='<button class="tab active" data-view="today"><span class="ico">⌂</span><b>Home</b></button><button class="tab" data-view="quests"><span class="ico">◇</span><b>Missions</b></button><button class="tab" data-view="tasks"><span class="ico">☷</span><b>Tasks</b></button><button class="tab create-tab" data-view="journal"><span class="ico">＋</span><b>Create</b></button><button class="tab" data-view="battle"><span class="ico">✦</span><b>Rank</b></button>';
+  nav.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{nav.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));render();window.scrollTo({top:0,behavior:'smooth'})});
  }
- document.querySelectorAll('.view').forEach(v=>{if(v.id!=='today')v.classList.add('reframed-view')});
- const nav=document.querySelector('nav');if(nav)nav.setAttribute('aria-label','MAX workspaces');
+ const battle=$('battle');if(battle&&!battle.querySelector('[data-profile-shortcuts]')){const shortcuts=document.createElement('div');shortcuts.dataset.profileShortcuts='1';shortcuts.className='profile-shortcuts';shortcuts.innerHTML='<button data-go="habits">Habit tracker <span>→</span></button><button data-go="goals">Goals <span>→</span></button><button data-go="trophies">Trophy room <span>→</span></button><button data-go="journal">Journal <span>→</span></button>';const insert=battle.querySelector('.sectiontop');if(insert)battle.insertBefore(shortcuts,insert);else battle.append(shortcuts);shortcuts.querySelectorAll('[data-go]').forEach(btn=>btn.onclick=()=>{const target=btn.dataset.go;if(target==='journal')document.querySelector('.tab[data-view="journal"]')?.click();else{let view=$(target);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===view));nav?.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view==='battle'));window.scrollTo({top:0,behavior:'smooth'})}})}
 })();
+function renderMAXPulse(){
+ const el=document.getElementById('maxPulse');if(!el)return;
+ const items=[];
+ state.tasks.filter(t=>t.done).slice(0,4).forEach(t=>items.push({time:t.completedAt||t.date||'',label:'Task completed',detail:t.name,icon:'✓'}));
+ state.entries.slice(0,3).forEach(e=>items.push({time:e.date||'',label:'Journal entry saved',detail:String(e.text||'').slice(0,76),icon:'✎'}));
+ state.habits.forEach(h=>Object.entries(h.checks||{}).filter(x=>x[1]).slice(-1).forEach(([d])=>items.push({time:d,label:'Habit check-in',detail:h.name,icon:'◉'})));
+ items.sort((a,b)=>String(b.time).localeCompare(String(a.time)));
+ el.innerHTML=items.length?items.slice(0,5).map(x=>'<div class="pulse-item"><span class="pulse-icon">'+x.icon+'</span><div><b>'+esc(x.label)+'</b><p>'+esc(x.detail)+'</p></div><time>'+esc(x.time)+'</time></div>').join(''):'<div class="pulse-empty"><span>✦</span><b>Your story starts here.</b><p>Finish a task, check in on a habit or save a thought. Your real progress will show up here.</p></div>';
+ const h=document.getElementById('shortcutHabits');if(h)h.textContent=state.habits.length+' tracked';
+}
+const maxOriginalRender=render;
+render=function(){maxOriginalRender();renderMAXPulse()};
 
 render();
 </script></body></html>
