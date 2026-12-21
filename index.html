@@ -696,6 +696,46 @@ nav{background:rgba(7,11,20,.91);border-top:1px solid rgba(142,170,215,.12);back
  .tab .ico{font-size:16px}
 }
 @media(max-width:370px){.app{padding-left:12px;padding-right:12px}.tab{font-size:6px}.tab .ico{font-size:15px}}
+
+/* MAX REFRAME 2026 — structural redesign */
+:root{--bg:#080a12;--surface:#111827;--surface2:#182235;--line:#293650;--ink:#f4f6ff;--muted:#8c98b0;--accent:#a8f36b;--blue:#7a9cff}
+body{background:radial-gradient(ellipse at 50% -20%,#26375b 0,transparent 48%),#080a12}
+.app{max-width:1120px;padding:0 22px 35px}header{height:76px;border:0}
+.brand-lockup{display:flex;align-items:center;gap:11px}.brand-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#a8f36b;color:#10150c;font-weight:1000;font-size:22px}.brand-copy{display:flex;flex-direction:column}.brand-caption{font-size:8px;letter-spacing:1.8px;color:#78869f;font-weight:800}
+.header-live{font-size:8px;letter-spacing:1.3px;color:#9aa8c1}.header-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a8f36b;margin-right:6px}
+main{padding:20px 0 30px}.view>h1{font-size:clamp(42px,8vw,66px);letter-spacing:-4px;margin:8px 0}.view>.sub{max-width:520px;font-size:14px}
+.view>.eyebrow{color:#a8f36b;letter-spacing:2.4px}
+nav{position:sticky;top:0;bottom:auto;z-index:20;padding:0 0 12px;background:linear-gradient(#080a12 75%,transparent);border:0}
+.navinner{width:100%;max-width:100%;display:flex;gap:6px;overflow-x:auto;padding:6px;background:#111827;border:1px solid #293650;border-radius:17px;scrollbar-width:none}
+.tab{flex:1 0 82px;min-width:75px;min-height:54px;border-radius:12px;color:#8996ad;font-size:9px;gap:5px}.tab.active{background:#a8f36b;color:#11170c}.tab.active .ico{filter:none}
+.today-mast{border:0;margin:0 0 17px;padding:6px 0 18px}.today-mast h1{font-size:clamp(48px,9vw,76px);letter-spacing:-5px}
+.today-hero .questcard{min-height:210px;border-radius:26px;padding:25px;background:linear-gradient(120deg,#263d2a,#172c27 52%,#18233a);border-color:#47694b}
+.today-hero .questtitle{font-size:clamp(29px,5vw,42px);max-width:450px}.today-hero .questdesc{font-size:13px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);gap:15px;align-items:start}
+.home-main,.home-aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.home-panel{background:#101724;border:1px solid #26334a;border-radius:20px;padding:17px;min-width:0}
+.home-panel .sectiontop:first-child{margin-top:0}.home-panel .sectiontop{margin-top:20px}
+.player-strip .playercard{margin:0;background:linear-gradient(135deg,#1c3025,#131f2b);border-color:#42604b;border-radius:19px}
+.dash-overview{margin:0}.overview-grid{grid-template-columns:1fr 1fr;gap:8px}.overview-grid .xpbox{grid-column:1/-1}
+#focusPanel{margin:0;border-radius:20px}
+#today #priorityList,#today #todayTasks{background:transparent;border:0;padding:0}#today .task{padding:13px 2px}
+#today .sectiontop{margin:18px 0 10px}
+#quests .questhero{min-height:225px;border-radius:25px;padding:25px;background:radial-gradient(circle at 90% 10%,#a8f36b24,transparent 34%),linear-gradient(125deg,#1d352a,#17253a);border-color:#456348}
+#dailyQuestBoard,#customQuestBoard,#battle #challengeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.questboardcard{margin:0;border-radius:17px;padding:15px;background:#111b2b;border-color:#2a3953}
+#tasks #allTasks,#habits #habitList,#goals #goalList{background:transparent;border:0;padding:0}
+#tasks .task,#habits .habitrow,#goals #goalList .goal{padding:16px 13px;background:#111a29;border:1px solid #27354c;border-radius:15px;margin:8px 0}
+#journal .card{margin-top:20px;border-radius:22px;padding:22px;background:linear-gradient(135deg,#162237,#101724)}
+#journal #entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#journal .entry{padding:16px;background:#111a29;border:1px solid #27354c;border-radius:15px}
+#battle>.card:first-of-type{border-radius:25px;padding:26px;background:radial-gradient(circle at 90% 0%,#a8f36b24,transparent 34%),linear-gradient(120deg,#1d3328,#16243a);border-color:#456348}
+#battle #challengeList .card{margin:0;border-radius:17px}#battle #rankLadder{background:#111a29;border:1px solid #27354c;border-radius:18px;padding:5px 15px}
+#trophies .badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#trophies .badge-card{border-radius:17px;background:#111a29;border-color:#2a3952}
+.metric,.xpbox{background:#141e2f;border-color:#2b3b56}.field{background:#0c1220;border-color:#2b3952}.add,.save,.focusprimary{background:#a8f36b;color:#11170c}
+@media(max-width:720px){.app{padding:0 16px 25px}.home-grid{grid-template-columns:1fr}.home-aside{display:flex}.home-aside .player-strip,.home-aside .dash-overview{width:100%}#dailyQuestBoard,#customQuestBoard,#battle #challengeList,#journal #entries,#trophies .badge-grid{grid-template-columns:1fr}}
+@media(min-width:900px){.today-hero .questcard{min-height:230px}.view:not(#today){max-width:960px}}
+@media(max-width:430px){.navinner{border-radius:14px}.tab{flex-basis:66px;min-width:66px;min-height:50px}}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
@@ -1008,6 +1048,20 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
  [player,overview,focus,weeklyPanel,notePanel].forEach(n=>{if(n)aside.append(n)});
  grid.append(main,aside);
  root.replaceChildren(mast,hero,grid);root.dataset.rebuilt='13';
+})();
+
+
+/* Recompose the home screen into a work queue and command rail. */
+(function reframeMAX(){
+ const $=id=>document.getElementById(id),today=$('today'),grid=today?.querySelector('.home-grid');
+ if(grid){
+  const main=grid.querySelector('.home-main'),aside=grid.querySelector('.home-aside'),work=main?.querySelector('.home-panel');
+  const panel=(parent,nodes,cls)=>{const el=document.createElement('section');el.className=cls;nodes.forEach(n=>n&&el.append(n));parent.append(el)};
+  if(work){const heads=[...work.querySelectorAll('.sectiontop')],nodes=[heads[0],$('priorityList'),$('dayProgress'),heads[1],$('todayTasks'),$('todayAdd')?.parentElement];work.replaceChildren();const label=document.createElement('div');label.className='eyebrow';label.textContent='EXECUTION QUEUE';work.append(label);const heading=document.createElement('h2');heading.textContent='Today’s work';heading.style.cssText='font-size:25px;margin:7px 0 17px;letter-spacing:-1px';work.append(heading);panel(work,nodes,'work-queue')}
+  if(aside){const player=aside.querySelector('.player-strip'),overview=aside.querySelector('.dash-overview'),focus=$('focusPanel'),weekly=aside.querySelector('.home-panel:nth-of-type(2)'),note=aside.querySelector('.home-panel:nth-of-type(3)');aside.replaceChildren();panel(aside,[player],'profile-panel');panel(aside,[overview],'momentum-panel');panel(aside,[focus],'focus-panel-wrap');panel(aside,[weekly,note],'recap-panel')}
+ }
+ document.querySelectorAll('.view').forEach(v=>{if(v.id!=='today')v.classList.add('reframed-view')});
+ const nav=document.querySelector('nav');if(nav)nav.setAttribute('aria-label','MAX workspaces');
 })();
 
 render();
