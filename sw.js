@@ -1,4 +1,4 @@
-const CACHE = "max-shell-v18";
+const CACHE = "max-shell-v19";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
