@@ -73,7 +73,7 @@ h1{font-size:clamp(40px,11vw,58px);line-height:.91;letter-spacing:-3.6px;margin:
 .questclaim{border:1px solid #607b42;background:#29391e;color:#e4ffc6;border-radius:10px;padding:9px 10px;font-size:9px;font-weight:900;white-space:nowrap}.questclaim:disabled{border-color:#303b32;background:#171e19;color:#84917d}
 .questremove{border:0;background:none;color:#8490a3;font-size:17px;padding:4px 6px}
 nav{position:fixed;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:rgba(7,10,16,.94);backdrop-filter:blur(24px);border-top:1px solid rgba(132,157,199,.17);display:flex;justify-content:center;z-index:5}
-.navinner{width:min(100%,680px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.navinner{width:min(100%,680px);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
 .tab{border:0;background:none;color:#748198;padding:8px 1px;font-size:9px;font-weight:800;letter-spacing:0;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;transition:color .18s}
 .tab .ico{font-size:18px;line-height:1}.tab.active{color:var(--accent)}.tab.active .ico{filter:drop-shadow(0 0 9px rgba(185,255,88,.48))}
 .toast{position:fixed;left:50%;bottom:calc(83px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--accent);color:#11170b;padding:11px 16px;border-radius:12px;font-size:11px;font-weight:900;z-index:10;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:0 10px 30px rgba(185,255,88,.16)}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -382,6 +382,82 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
  .questboardcard:active,.home-panel:active{transform:scale(.995)}
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
+
+/* MAX Trophy Room — collectible achievement system */
+.trophy-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.trophy-season{font-size:8px;font-weight:900;letter-spacing:1.5px;color:#75847b}
+.trophy-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:18px 0 25px}
+.trophy-heading h1{font-size:clamp(42px,7vw,68px);letter-spacing:-4.5px;margin:0}
+.trophy-heading h1 span{color:var(--accent)}
+.trophy-emblem{width:64px;height:64px;border-radius:21px;display:grid;place-items:center;font-size:34px;color:#d9ff98;background:radial-gradient(circle,#354a24,#162019 72%);border:1px solid rgba(200,255,87,.28);box-shadow:0 0 40px rgba(200,255,87,.09)}
+.trophy-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:205px;padding:27px 30px;border:1px solid rgba(200,255,87,.26);border-radius:27px;background:radial-gradient(ellipse at 85% 15%,rgba(200,255,87,.2),transparent 31%),radial-gradient(ellipse at 65% 120%,rgba(130,167,255,.11),transparent 43%),linear-gradient(125deg,#202b20,#111a17 70%,#111817);box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.trophy-hero-copy{flex:1;min-width:0}
+.trophy-total{display:flex;align-items:baseline;gap:9px;margin:9px 0 13px}
+.trophy-total strong{font-size:58px;line-height:1;letter-spacing:-4px;color:#efffe0}
+.trophy-total span{font-size:10px;letter-spacing:1.5px;color:#9caa9c;font-weight:850}
+.trophy-total b{color:#e8f5e6}
+.trophy-progress{height:8px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;max-width:480px}
+.trophy-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fcf42,#d6ff86);border-radius:20px;box-shadow:0 0 14px rgba(200,255,87,.3);transition:width .4s ease}
+.trophy-next{font-size:10px;color:#b1c0ad;margin-top:11px;letter-spacing:.3px}
+.trophy-hero-medal{width:135px;display:flex;align-items:center;flex-direction:column;gap:10px;flex:none}
+.medal-ring{width:105px;height:105px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;border:1px solid rgba(220,255,180,.5);background:radial-gradient(circle at 35% 28%,#637f3c,#26381f 55%,#111a14 100%);box-shadow:inset 0 0 0 6px rgba(220,255,180,.07),inset 0 0 0 10px rgba(220,255,180,.04),0 10px 35px rgba(0,0,0,.3),0 0 32px rgba(200,255,87,.12);transform:rotate(-8deg)}
+.medal-ring:before,.medal-ring:after{content:"";position:absolute;inset:8px;border:1px dashed rgba(220,255,180,.35);border-radius:50%}
+.medal-ring span{font-size:9px;font-weight:1000;letter-spacing:3px;color:#efffd7}
+.medal-ring b{font-size:30px;color:#e2ffb5;line-height:1}
+.trophy-hero-medal small{font-size:7px;letter-spacing:2px;color:#91a28e;font-weight:900}
+.trophy-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0 32px}
+.trophy-stats>div{padding:15px 17px;border:1px solid rgba(177,198,184,.12);border-radius:16px;background:linear-gradient(145deg,#151d1a,#101615);display:flex;flex-direction:column;gap:4px}
+.trophy-stats strong{font-size:25px;letter-spacing:-1px}
+.trophy-stats span{font-size:8px;letter-spacing:1.4px;color:#87958c;font-weight:850}
+.trophy-section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
+.trophy-section-head h2{font-size:24px;letter-spacing:-1px;margin:5px 0 0}
+.trophy-count{font-size:9px;color:#89978e;letter-spacing:1px;font-weight:900}
+.badge-filters{display:flex;gap:7px;overflow-x:auto;padding:1px 0 13px;scrollbar-width:none}
+.badge-filters::-webkit-scrollbar{display:none}
+.badge-filter{flex:none;padding:10px 13px;border-radius:11px;border:1px solid #293630;background:#121917;color:#8e9c92;font-size:8px;font-weight:950;letter-spacing:1px}
+.badge-filter.active{background:#d0ff79;color:#10170a;border-color:#d0ff79;box-shadow:0 6px 18px rgba(200,255,87,.12)}
+.badge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.badge-card{position:relative;min-width:0;overflow:hidden;padding:14px 14px 13px;border-radius:19px;border:1px solid rgba(177,198,184,.13);background:linear-gradient(155deg,#18211e,#101615 72%);display:flex;flex-direction:column;align-items:center;text-align:center;min-height:250px}
+.badge-card:before{content:"";position:absolute;width:150px;height:150px;top:-85px;left:calc(50% - 75px);border-radius:50%;background:var(--badge-glow,rgba(200,255,87,.12));filter:blur(35px);opacity:.75;pointer-events:none}
+.badge-card-top{position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:7px;font-weight:900;letter-spacing:1px;color:#748279}
+.rarity-label{color:var(--badge-color,#b6c4b8)}
+.badge-medal{position:relative;z-index:1;width:91px;height:91px;margin:15px 0 12px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 25deg,var(--badge-color,#a5b3a8),#26332c 22%,var(--badge-color,#a5b3a8) 46%,#1b2821 72%,var(--badge-color,#a5b3a8));box-shadow:0 8px 25px rgba(0,0,0,.35),0 0 25px var(--badge-glow,rgba(200,255,87,.08));transform:rotate(-8deg)}
+.badge-medal:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.2),transparent 36%),linear-gradient(145deg,#27362d,#101713 72%)}
+.badge-medal:after{content:"";position:absolute;inset:11px;border:1px dashed var(--badge-color,#a5b3a8);border-radius:50%;opacity:.7}
+.badge-medal-inner{position:relative;z-index:2;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--badge-color,#a5b3a8);background:radial-gradient(circle at 35% 25%,#344535,#111713 75%);box-shadow:inset 0 0 14px rgba(255,255,255,.08)}
+.badge-medal-inner span{font-size:27px;font-weight:1000;color:var(--badge-color,#d5e2d6);text-shadow:0 2px 8px rgba(0,0,0,.6);transform:rotate(8deg)}
+.badge-card-title{position:relative;z-index:1;font-size:13px;font-weight:950;letter-spacing:-.3px;color:#f0f5f0}
+.badge-card-desc{position:relative;z-index:1;min-height:31px;margin-top:5px;font-size:9px;line-height:1.45;color:#87958c}
+.badge-card-bottom{position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:auto;padding-top:12px;font-size:7px;font-weight:950;letter-spacing:.7px}
+.earned-label{color:var(--badge-color,#d3e5d3)}
+.earned-date,.badge-progress-text{color:#78867d;font-size:7px}
+.locked-label{color:#626f67}
+.badge-mini-track{position:relative;z-index:1;width:100%;height:3px;border-radius:9px;background:#29332d;margin-top:8px;overflow:hidden}
+.badge-mini-track i{display:block;height:100%;border-radius:9px;background:var(--badge-color,#a5b3a8)}
+.badge-card.is-locked{background:linear-gradient(155deg,#141a18,#0d1211);border-color:rgba(150,165,154,.1)}
+.badge-card.is-locked .badge-medal{filter:saturate(.22);opacity:.54;box-shadow:none}
+.badge-card.is-locked .badge-card-title{color:#a8b1aa}
+.rarity-common{--badge-color:#c1cbc4;--badge-glow:rgba(193,203,196,.1)}
+.rarity-uncommon{--badge-color:#a8e28a;--badge-glow:rgba(168,226,138,.14)}
+.rarity-rare{--badge-color:#80b9ff;--badge-glow:rgba(128,185,255,.16)}
+.rarity-epic{--badge-color:#c19aff;--badge-glow:rgba(193,154,255,.16)}
+.rarity-legendary{--badge-color:#ffd477;--badge-glow:rgba(255,212,119,.2)}
+.shelf-empty{font-size:9px;color:#849087;padding:8px 0}
+.trophy-footnote{font-size:9px;line-height:1.6;color:#758279;margin-top:19px;padding:13px 14px;border-left:2px solid #607d3e;background:rgba(200,255,87,.035);border-radius:0 10px 10px 0}
+@media(max-width:900px){.badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .trophy-heading{margin:14px 0 19px}.trophy-heading h1{font-size:43px;letter-spacing:-3px}
+ .trophy-emblem{width:51px;height:51px;border-radius:17px;font-size:27px}
+ .trophy-hero{min-height:168px;padding:20px 17px;border-radius:22px}.trophy-total strong{font-size:49px}
+ .trophy-hero-medal{width:88px}.medal-ring{width:75px;height:75px}.medal-ring b{font-size:23px}.trophy-hero-medal small{font-size:6px}
+ .trophy-stats{gap:7px;margin-bottom:25px}.trophy-stats>div{padding:12px 10px}.trophy-stats strong{font-size:22px}.trophy-stats span{font-size:7px;letter-spacing:.8px}
+ .trophy-section-head h2{font-size:21px}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .badge-card{min-height:236px;padding:12px 10px}.badge-medal{width:83px;height:83px;margin:13px 0 11px}
+ .badge-medal-inner{width:53px;height:53px}.badge-medal-inner span{font-size:24px}
+ .badge-card-title{font-size:12px}.badge-card-desc{font-size:8px}.badge-card-bottom{font-size:6px}
+ .navinner{grid-template-columns:repeat(8,minmax(0,1fr))}.tab{font-size:7px;padding:8px 0;gap:3px}.tab .ico{font-size:16px}
+}
+@media(max-width:370px){.tab{font-size:6px}.tab .ico{font-size:15px}.badge-grid{gap:7px}.badge-card{padding-left:8px;padding-right:8px}}
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
@@ -444,7 +520,15 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
 <p class="notice">MAX rewards completed actions, not time spent in the app. Your XP and rank do not reset when a season changes.</p>
 </section>
 
-</main></div>
+<section class="view" id="trophies">
+<div class="trophy-topline"><span class="eyebrow">MAX / ACHIEVEMENT ARCHIVE</span><span class="trophy-season">COLLECTION 001</span></div>
+<div class="trophy-heading"><div><h1>Trophy Room<span>.</span></h1><p class="sub">Proof of work. Every badge is earned, never handed out.</p></div><div class="trophy-emblem">⬡</div></div>
+<div class="trophy-hero"><div class="trophy-hero-copy"><div class="eyebrow">YOUR COLLECTION</div><div class="trophy-total"><strong id="badgeUnlocked">0</strong><span> / <b id="badgeTotal">25</b> UNLOCKED</span></div><div class="trophy-progress"><i id="badgeProgress"></i></div><div class="trophy-next" id="badgeNext">Your first achievement is waiting.</div></div><div class="trophy-hero-medal"><div class="medal-ring"><span>MAX</span><b>✦</b></div><small>THE COLLECTION</small></div></div>
+<div class="trophy-stats"><div><strong id="badgeCommon">0</strong><span>COMMON</span></div><div><strong id="badgeRare">0</strong><span>RARE+</span></div><div><strong id="badgeLocked">25</strong><span>LOCKED</span></div></div>
+<div class="trophy-section-head"><div><div class="eyebrow">THE ARCHIVE</div><h2>All achievements</h2></div><span class="trophy-count" id="badgeCountLabel">0 / 25</span></div>
+<div class="badge-filters" id="badgeFilters"></div><div class="badge-grid" id="badgeGrid"></div>
+<div class="trophy-footnote">Badges unlock from recorded MAX activity on this device. Your achievements stay saved with your MAX data backup.</div>
+</section></main></div>
 <nav><div class="navinner">
 <button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
 <button class="tab" data-view="quests"><span class="ico">◇</span>Quests</button>
@@ -453,10 +537,11 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
 <button class="tab" data-view="journal"><span class="ico">✎</span>Journal</button>
 <button class="tab" data-view="goals"><span class="ico">◎</span>Goals</button>
 <button class="tab" data-view="battle"><span class="ico">✦</span>Battle</button>
+<button class="tab" data-view="trophies"><span class="ico">⬡</span>Trophies</button>
 </div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id),key='max_personal_v1';
-let state={tasks:[],entries:[],goals:[],habits:[],customQuests:[],earnEntries:[],xp:0};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){};if(!Array.isArray(state.tasks))state.tasks=[];if(!Array.isArray(state.entries))state.entries=[];if(!Array.isArray(state.goals))state.goals=[];if(!Array.isArray(state.habits))state.habits=[];if(!Array.isArray(state.customQuests))state.customQuests=[];if(!Array.isArray(state.earnEntries))state.earnEntries=[];state.xp=Number.isFinite(Number(state.xp))?Math.max(0,Number(state.xp)):0;state.focusSessions=Number.isFinite(Number(state.focusSessions))?Math.max(0,Number(state.focusSessions)):0;state.tasks.forEach(t=>{if(typeof t.done!=='boolean')t.done=false;if(!t.date)t.date=todayKey();if(!t.name)t.name='Untitled task'});state.habits.forEach(h=>{if(!h.checks||typeof h.checks!=='object')h.checks={};});
+let state={tasks:[],entries:[],goals:[],habits:[],customQuests:[],earnEntries:[],xp:0};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){};if(!Array.isArray(state.tasks))state.tasks=[];if(!Array.isArray(state.entries))state.entries=[];if(!Array.isArray(state.goals))state.goals=[];if(!Array.isArray(state.habits))state.habits=[];if(!Array.isArray(state.customQuests))state.customQuests=[];if(!Array.isArray(state.earnEntries))state.earnEntries=[];state.xp=Number.isFinite(Number(state.xp))?Math.max(0,Number(state.xp)):0;if(!state.badges||typeof state.badges!=='object'||Array.isArray(state.badges))state.badges={};state.focusSessions=Number.isFinite(Number(state.focusSessions))?Math.max(0,Number(state.focusSessions)):0;state.tasks.forEach(t=>{if(typeof t.done!=='boolean')t.done=false;if(!t.date)t.date=todayKey();if(!t.name)t.name='Untitled task'});state.habits.forEach(h=>{if(!h.checks||typeof h.checks!=='object')h.checks={};});
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch(e){showToast('Could not save — export a backup');return false}};
 let toastTimer;function showToast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
 function awardXP(amount){state.xp=(Number(state.xp)||0)+amount;}
@@ -477,7 +562,7 @@ document.querySelectorAll('[data-hdelete]').forEach(b=>b.onclick=()=>{state.habi
 $('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
 $('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
 document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
-renderWeekly();renderBattle();renderIdentity(todays,done);renderQuestBoard();
+renderWeekly();renderBattle();renderIdentity(todays,done);renderQuestBoard();renderBadges();
 }
 function renderIdentity(todays,done){
  const xp=Number(state.xp)||0,level=Math.floor(xp/100)+1,within=xp%100;
@@ -487,12 +572,67 @@ function renderIdentity(todays,done){
  $('playerEmblem').textContent=['✦','◈','⬟','✧','♛','⬢','✪','✹'][ri];
  $('playerProgress').textContent=(100-within)+' XP TO LEVEL '+(level+1);$('playerProgressBar').style.width=within+'%';
  const totalDone=state.tasks.filter(t=>t.done).length,habitTotal=state.habits.reduce((n,h)=>n+Object.values(h.checks||{}).filter(Boolean).length,0);
- const badges=[['✓','FIRST FINISH',totalDone>=1],['Ⅱ','TEN FINISHES',totalDone>=10],['◷','HABIT BUILDER',habitTotal>=7],['✎','REFLECTOR',state.entries.length>=1],['◎','GOAL SETTER',state.goals.length>=1],['✦','100 XP CLUB',xp>=100]];
- $('achievementBadges').innerHTML=badges.map(b=>'<span class="unlock '+(b[2]?'earned':'')+'"><b>'+b[0]+'</b>'+b[1]+'</span>').join('');
+ /* Trophy Room now renders the permanent badge shelf. */
  const questDone=Math.min(done,3),cleared=done>=3;
  $('questTitle').textContent=cleared?'Main quest cleared':'Finish three tasks';
  $('questDesc').textContent=cleared?'You showed up and got it done. Your next mission awaits.':'Three focused finishes. No busywork required.';
  $('questFill').style.width=(questDone/3*100)+'%';$('questProgress').textContent=questDone+' / 3 completed';$('questStatus').textContent=cleared?'CLEARED':'IN PROGRESS';
+}
+const MAX_BADGES=[
+{id:'first-finish',name:'First Finish',icon:'✓',rarity:'COMMON',category:'MILESTONES',desc:'Complete your first task.',hint:'Complete 1 task',target:1,progress:s=>s.tasks,test:s=>s.tasks>=1},
+{id:'double-digits',name:'Double Digits',icon:'Ⅱ',rarity:'COMMON',category:'MILESTONES',desc:'Complete ten tasks.',hint:'Complete 10 tasks',target:10,progress:s=>s.tasks,test:s=>s.tasks>=10},
+{id:'task-machine',name:'Task Machine',icon:'▤',rarity:'RARE',category:'MILESTONES',desc:'Complete fifty tasks.',hint:'Complete 50 tasks',target:50,progress:s=>s.tasks,test:s=>s.tasks>=50},
+{id:'century-club',name:'Century Club',icon:'100',rarity:'EPIC',category:'MILESTONES',desc:'Complete one hundred tasks.',hint:'Complete 100 tasks',target:100,progress:s=>s.tasks,test:s=>s.tasks>=100},
+{id:'focus-initiate',name:'Focus Initiate',icon:'◷',rarity:'COMMON',category:'FOCUS',desc:'Finish your first focus session.',hint:'Finish 1 focus session',target:1,progress:s=>s.focus,test:s=>s.focus>=1},
+{id:'deep-work',name:'Deep Work',icon:'◉',rarity:'RARE',category:'FOCUS',desc:'Finish ten focus sessions.',hint:'Finish 10 focus sessions',target:10,progress:s=>s.focus,test:s=>s.focus>=10},
+{id:'flow-state',name:'Flow State',icon:'✧',rarity:'EPIC',category:'FOCUS',desc:'Finish twenty-five focus sessions.',hint:'Finish 25 focus sessions',target:25,progress:s=>s.focus,test:s=>s.focus>=25},
+{id:'habit-starter',name:'Habit Starter',icon:'✳',rarity:'COMMON',category:'CONSISTENCY',desc:'Log your first habit check-in.',hint:'Log 1 habit check-in',target:1,progress:s=>s.habits,test:s=>s.habits>=1},
+{id:'seven-strong',name:'Seven Strong',icon:'7',rarity:'UNCOMMON',category:'CONSISTENCY',desc:'Log seven habit check-ins.',hint:'Log 7 habit check-ins',target:7,progress:s=>s.habits,test:s=>s.habits>=7},
+{id:'consistency-engine',name:'Consistency Engine',icon:'∞',rarity:'EPIC',category:'CONSISTENCY',desc:'Log thirty habit check-ins.',hint:'Log 30 habit check-ins',target:30,progress:s=>s.habits,test:s=>s.habits>=30},
+{id:'first-reflection',name:'First Reflection',icon:'✎',rarity:'COMMON',category:'CREATION',desc:'Save your first journal entry.',hint:'Save 1 journal entry',target:1,progress:s=>s.journal,test:s=>s.journal>=1},
+{id:'open-book',name:'Open Book',icon:'▥',rarity:'RARE',category:'CREATION',desc:'Save ten journal entries.',hint:'Save 10 journal entries',target:10,progress:s=>s.journal,test:s=>s.journal>=10},
+{id:'goal-setter',name:'Goal Setter',icon:'◎',rarity:'COMMON',category:'CREATION',desc:'Create your first goal.',hint:'Create 1 active goal',target:1,progress:s=>s.goals,test:s=>s.goals>=1},
+{id:'goal-architect',name:'Goal Architect',icon:'⌘',rarity:'EPIC',category:'CREATION',desc:'Have five active goals at once.',hint:'Have 5 active goals',target:5,progress:s=>s.goals,test:s=>s.goals>=5},
+{id:'quest-hunter',name:'Quest Hunter',icon:'◇',rarity:'UNCOMMON',category:'MISSIONS',desc:'Clear ten daily missions or challenges.',hint:'Clear 10 missions',target:10,progress:s=>s.quests,test:s=>s.quests>=10},
+{id:'mission-veteran',name:'Mission Veteran',icon:'⚑',rarity:'EPIC',category:'MISSIONS',desc:'Clear twenty-five daily missions or challenges.',hint:'Clear 25 missions',target:25,progress:s=>s.quests,test:s=>s.quests>=25},
+{id:'hundred-xp',name:'100 XP Club',icon:'✦',rarity:'COMMON',category:'RANK',desc:'Earn your first 100 XP.',hint:'Earn 100 XP',target:100,progress:s=>s.xp,test:s=>s.xp>=100},
+{id:'five-hundred-xp',name:'500 XP Club',icon:'⬟',rarity:'UNCOMMON',category:'RANK',desc:'Earn 500 XP.',hint:'Earn 500 XP',target:500,progress:s=>s.xp,test:s=>s.xp>=500},
+{id:'elite-operator',name:'Elite Operator',icon:'♜',rarity:'RARE',category:'RANK',desc:'Reach the Elite rank.',hint:'Reach 1,200 XP',target:1200,progress:s=>s.xp,test:s=>s.xp>=1200},
+{id:'unreal',name:'UNREAL',icon:'✹',rarity:'LEGENDARY',category:'RANK',desc:'Reach MAX’s highest rank.',hint:'Reach 8,000 XP',target:8000,progress:s=>s.xp,test:s=>s.xp>=8000},
+{id:'on-fire',name:'On Fire',icon:'♨',rarity:'UNCOMMON',category:'MILESTONES',desc:'Complete five tasks in one day.',hint:'Complete 5 tasks today',target:5,progress:s=>s.todayDone,test:s=>s.todayDone>=5},
+{id:'clean-sweep',name:'Clean Sweep',icon:'✧',rarity:'EPIC',category:'MISSIONS',desc:'Clear all four daily Battle challenges in one day.',hint:'Clear all 4 daily challenges',target:4,progress:s=>s.todayChallenges,test:s=>s.todayChallenges>=4},
+{id:'perfect-day',name:'Perfect Day',icon:'☼',rarity:'LEGENDARY',category:'CONSISTENCY',desc:'Complete three tasks, two habits and a focus session on the same day.',hint:'3 tasks + 2 habits + 1 focus session today',target:6,progress:s=>Math.min(3,s.todayDone)+Math.min(2,s.todayHabits)+(s.todayFocus?1:0),test:s=>s.todayDone>=3&&s.todayHabits>=2&&s.todayFocus},
+{id:'long-haul',name:'Long Haul',icon:'⌁',rarity:'RARE',category:'CONSISTENCY',desc:'Be active on MAX across thirty different days.',hint:'Be active on 30 different days',target:30,progress:s=>s.activeDays,test:s=>s.activeDays>=30},
+{id:'collector',name:'The Collector',icon:'⬡',rarity:'LEGENDARY',category:'SPECIAL',desc:'Unlock fifteen other badges.',hint:'Unlock 15 other badges',target:15,progress:s=>s.unlocked,test:s=>s.unlocked>=15}
+].join('\n')
+let badgeFilter='ALL';
+function getBadgeStats(){
+ const completed=state.tasks.filter(t=>t.done),habitDates=[];
+ state.habits.forEach(h=>Object.entries(h.checks||{}).forEach(([day,done])=>{if(done)habitDates.push(day)}));
+ const active=new Set([...completed.map(t=>t.completedAt||t.date).filter(Boolean),...habitDates]);
+ const today=todayKey(),todayTasks=state.tasks.filter(t=>t.date===today),todayDone=todayTasks.filter(t=>t.done).length;
+ const todayHabits=state.habits.reduce((n,h)=>n+(h.checks&&h.checks[today]?1:0),0);
+ const todayChallenges=Object.keys(state.challengeClaims||{}).filter(k=>k.startsWith(today+':')).length;
+ const quests=Object.keys(state.questClaims||{}).length+Object.keys(state.challengeClaims||{}).length;
+ return {tasks:completed.length,focus:Number(state.focusSessions)||0,habits:habitDates.length,journal:state.entries.length,goals:state.goals.length,quests,xp:Number(state.xp)||0,activeDays:active.size,todayDone,todayHabits,todayFocus:state.focusLastDate===today,todayChallenges,unlocked:Object.keys(state.badges||{}).length};
+}
+function renderBadges(){
+ let stats=getBadgeStats(),newly=[];
+ MAX_BADGES.forEach(b=>{if(!state.badges[b.id]&&b.test(stats)){state.badges[b.id]={unlockedAt:todayKey()};newly.push(b);stats.unlocked++}});
+ if(newly.length){persist();showToast('BADGE UNLOCKED · '+newly[0].name)}
+ const unlocked=MAX_BADGES.filter(b=>!!state.badges[b.id]),rare=unlocked.filter(b=>['RARE','EPIC','LEGENDARY'].includes(b.rarity)).length,next=MAX_BADGES.find(b=>!state.badges[b.id]);
+ $('badgeUnlocked').textContent=unlocked.length;$('badgeTotal').textContent=MAX_BADGES.length;$('badgeProgress').style.width=(unlocked.length/MAX_BADGES.length*100)+'%';
+ $('badgeCommon').textContent=unlocked.length-rare;$('badgeRare').textContent=rare;$('badgeLocked').textContent=MAX_BADGES.length-unlocked.length;$('badgeCountLabel').textContent=unlocked.length+' / '+MAX_BADGES.length+' COLLECTED';
+ $('badgeNext').textContent=next?'NEXT UP · '+next.name+' — '+next.hint:'Collection complete. You have every MAX badge.';
+ const recent=unlocked.slice(-4).reverse();
+ $('achievementBadges').innerHTML=recent.length?recent.map(b=>'<span class="unlock earned"><b>'+b.icon+'</b>'+b.name+'</span>').join(''):'<span class="shelf-empty">Your first badge is waiting in the Trophy Room.</span>';
+ const filters=[['ALL','ALL BADGES'],['UNLOCKED','UNLOCKED'],['LOCKED','LOCKED'],['LEGENDARY','LEGENDARY']];
+ $('badgeFilters').innerHTML=filters.map(([id,label])=>'<button class="badge-filter '+(badgeFilter===id?'active':'')+'" data-bfilter="'+id+'">'+label+'</button>').join('');
+ document.querySelectorAll('[data-bfilter]').forEach(btn=>btn.onclick=()=>{badgeFilter=btn.dataset.bfilter;renderBadges()});
+ const visible=MAX_BADGES.filter(b=>badgeFilter==='ALL'||(badgeFilter==='UNLOCKED'?!!state.badges[b.id]:badgeFilter==='LOCKED'?!state.badges[b.id]:b.rarity==='LEGENDARY'));
+ $('badgeGrid').innerHTML=visible.map(b=>{const earned=!!state.badges[b.id],raw=Number(b.progress(stats))||0,pct=Math.max(0,Math.min(100,raw/b.target*100));
+ return '<article class="badge-card '+(earned?'is-earned':'is-locked')+' rarity-'+b.rarity.toLowerCase()+'"><div class="badge-card-top"><span>'+b.category+'</span><span class="rarity-label">'+b.rarity+'</span></div><div class="badge-medal"><div class="badge-medal-inner"><span>'+b.icon+'</span></div></div><div class="badge-card-title">'+b.name+'</div><div class="badge-card-desc">'+b.desc+'</div><div class="badge-card-bottom">'+(earned?'<span class="earned-label">✓ UNLOCKED</span><span class="earned-date">'+state.badges[b.id].unlockedAt+'</span>':'<span class="locked-label">LOCKED</span><span class="badge-progress-text">'+Math.min(raw,b.target)+' / '+b.target+'</span>')+'</div><div class="badge-mini-track"><i style="width:'+pct+'%"></i></div></article>';
+ }).join('');
 }
 function renderQuestBoard(){
  const today=todayKey(),tasksToday=state.tasks.filter(t=>t.date===today),doneToday=tasksToday.filter(t=>t.done).length;
