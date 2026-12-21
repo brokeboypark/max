@@ -81,17 +81,85 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-a
 @media(min-width:600px){.app{padding-left:30px;padding-right:30px}main{padding-top:38px}.playercard,.questcard{padding:22px}.playeravatar{width:56px;height:56px}}
 @media(max-width:390px){.app{padding-left:15px;padding-right:15px}.tab{font-size:8px}.tab .ico{font-size:16px}.navinner{gap:0}.questclaim{padding:8px 7px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* MAX v12 — structural command-centre layout */
+.today-mast{position:relative;padding:8px 0 19px;border-bottom:1px solid rgba(142,164,204,.14);margin-bottom:18px}
+.today-mast h1{font-size:clamp(45px,13vw,68px);letter-spacing:-4.5px;margin:14px 0 8px}
+.today-mast .sub{max-width:300px;font-size:14px}
+.mast-chip{display:flex;align-items:center;gap:8px;margin-top:19px;color:#8c9ab1;font-size:8px;letter-spacing:1.4px;font-weight:850}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.mast-date{margin-left:auto;color:#66748c}
+.today-hero{margin:0 0 13px}
+.today-hero .questcard{min-height:190px;padding:21px 20px;display:flex;flex-direction:column;justify-content:center;border-radius:24px;background:radial-gradient(ellipse at 92% 0%,rgba(185,255,88,.2),transparent 36%),linear-gradient(125deg,#273b27 0%,#17251f 52%,#111a24 100%);border-color:#526a48}
+.today-hero .questtitle{font-size:clamp(25px,7vw,34px);letter-spacing:-1.5px;max-width:280px;margin-top:19px}
+.today-hero .questdesc{font-size:12px;max-width:280px}
+.today-hero .questreward{background:rgba(185,255,88,.1);padding:7px 11px}
+.today-hero .questbar{max-width:100%;margin-top:19px}
+.player-strip .playercard{margin:0 0 18px;padding:13px 15px;border-radius:17px;background:linear-gradient(105deg,#18251e,#111b22 72%,#141b2b);display:grid;grid-template-columns:1fr;box-shadow:none}
+.player-strip .playerhead{gap:11px}
+.player-strip .playeravatar{width:42px;height:42px;border-radius:13px;font-size:18px}
+.player-strip .playeridentity strong{font-size:17px}
+.player-strip .playeremblem{width:34px;height:34px;border-radius:11px}
+.player-strip .playerbottom{margin-top:12px}
+.player-strip .unlockrow{padding:8px 0 0}
+.dash-overview{margin:4px 0 18px}
+.overview-label{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:900;letter-spacing:1.7px;color:#dce5f4;margin-bottom:10px}
+.overview-label span{font-size:8px;color:#71809a;letter-spacing:1.3px}
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.overview-grid .commandgrid{display:contents}
+.overview-grid .metric{min-height:78px;padding:12px 13px;border-radius:14px}
+.overview-grid .metric strong{font-size:26px}
+.overview-grid .metric span{font-size:8px;margin-top:5px}
+.overview-grid .xpbox{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:14px}
+#focusPanel{margin-top:14px;border-radius:22px;padding:19px 17px}
+#focusPanel .focustime{font-size:clamp(55px,16vw,76px);margin-top:20px}
+#focusPanel .focusactions button{min-width:118px}
+#today .sectiontop{margin-top:30px}
+#today #priorityList{padding:2px 0}
+#today #todayTasks{border-top:1px solid #253248;margin-top:8px}
+#today .task{padding:15px 5px}
+#today .addrow{padding:5px 0}
+#today #weeklyCard{border-radius:18px}
+#today .journalbox{min-height:115px}
+#quests .questhero{min-height:205px;display:flex;flex-direction:column;justify-content:center}
+#quests .questhero h2{font-size:clamp(27px,8vw,36px);max-width:300px;line-height:1.02}
+#quests #dailyQuestBoard{display:grid;grid-template-columns:1fr;gap:2px}
+#tasks #allTasks{background:linear-gradient(145deg,#121b29,#0e1420);border:1px solid #28364b;border-radius:18px;padding:4px 13px}
+#habits #habitList{background:linear-gradient(145deg,#121b29,#0e1420);border:1px solid #28364b;border-radius:18px;padding:4px 14px}
+#journal .card:first-of-type{border-radius:20px;padding:18px}
+#goals #goalList{background:linear-gradient(145deg,#121b29,#0e1420);border:1px solid #28364b;border-radius:18px;padding:4px 14px}
+#battle .card:first-of-type{border-radius:22px;background:radial-gradient(circle at 95% 0%,rgba(185,255,88,.16),transparent 35%),linear-gradient(130deg,#1d2b22,#111a22);padding:21px}
+#battle .commandgrid .metric{border-radius:15px}
+nav{padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(7,10,16,.97)}
+.navinner{width:min(100%,560px);padding:4px;background:#111927;border:1px solid #26344a;border-radius:18px;gap:3px}
+.tab{padding:9px 1px;border-radius:13px;gap:4px}
+.tab.active{background:linear-gradient(180deg,rgba(185,255,88,.14),rgba(185,255,88,.045));color:var(--accent)}
+.tab .ico{font-size:17px}
+@media(min-width:600px){
+ .today-hero{max-width:100%}.today-hero .questcard{min-height:220px;padding:26px}
+ .player-strip .playercard{grid-template-columns:1fr}
+ .overview-grid{grid-template-columns:1fr 1fr 1.3fr}
+ .overview-grid .xpbox{grid-column:auto;display:flex;flex-direction:column;justify-content:center}
+ #quests #dailyQuestBoard{grid-template-columns:1fr 1fr;gap:10px}
+ #quests .questboardcard{margin-top:0}
+}
 </style></head>
 <body><div class="app">
 <header><div class="logo">M<span>A</span>X</div><div class="date" id="date"></div></header>
 <main>
 <section class="view active" id="today">
+<div class="today-mast"><section class="view active" id="today">
 <div class="eyebrow">MAX / COMMAND CENTRE</div><h1 id="greeting">Today.</h1><p class="sub" id="todaySub">Plan with intent. Finish what matters.</p>
-<div class="commandgrid"><div class="metric"><strong id="completionMetric">0%</strong><span>Daily completion</span></div><div class="metric"><strong id="remainingMetric">0</strong><span>Tasks remaining</span></div></div>
+<div class="mast-chip"><span class="live-dot"></span> PERSONAL OPERATING SYSTEM <span class="mast-date" id="mastDate"></span></div></div>
+<div class="today-hero"><div class="questcard"><div class="questtop"><span class="questtag">TODAY’S MAIN QUEST</span><span class="questreward">+25 XP</span></div><div class="questtitle" id="questTitle">Finish three tasks</div><div class="questdesc" id="questDesc">Three focused finishes. No busywork required.</div><div class="questbar"><i id="questFill" style="width:0%"></i></div><div class="questfoot"><span id="questProgress">0 / 3 completed</span><span id="questStatus">IN PROGRESS</span></div></div>
+</div>
+<div class="player-strip"><div class="playercard"><div class="playerhead"><div class="playeravatar">M</div><div class="playeridentity"><div class="eyebrow">PLAYER PROFILE</div><strong id="playerRank">ROOKIE</strong><span id="playerLevel">LEVEL 1 · MAX MEMBER</span></div><div class="playeremblem" id="playerEmblem">✦</div></div><div class="playerbottom"><span>YOUR NEXT UNLOCK</span><strong id="playerProgress">100 XP TO LEVEL 2</strong></div><div class="missiontrack"><i id="playerProgressBar" style="width:0%"></i></div><div class="unlockrow" id="achievementBadges"></div></div>
+</div>
+<div class="dash-overview"><div class="overview-label">YOUR MOMENTUM <span>LIVE OVERVIEW</span></div><div class="overview-grid"><div class="commandgrid"><div class="metric"><strong id="completionMetric">0%</strong><span>Daily completion</span></div><div class="metric"><strong id="remainingMetric">0</strong><span>Tasks remaining</span></div></div>
 <div class="xpbox"><div class="xphead"><strong id="levelLabel">LEVEL 1</strong><span id="xpLabel">0 XP</span></div><div class="xpbar"><i id="xpFill" style="width:0%"></i></div><div class="xpcaption"><span id="xpHint">Earn XP through real progress.</span><span id="xpNext">100 XP to next level</span></div></div>
+</div></div>
 <div class="focuspanel" id="focusPanel"><div class="focustop"><span class="focustag">FOCUS PROTOCOL</span><button class="focusmode" id="focusMode">25 MIN FOCUS ▾</button></div><div class="focustime" id="focusClock">25:00</div><div class="focusstatus" id="focusStatus">READY WHEN YOU ARE</div><div class="focusactions"><button class="focusprimary" id="focusStart">Start session</button><button class="focussecondary" id="focusReset">Reset</button></div><div class="focusfoot"><span id="focusHint">One task. One session. No switching.</span><span id="focusCount">0 sessions completed</span></div></div>
-<div class="playercard"><div class="playerhead"><div class="playeravatar">M</div><div class="playeridentity"><div class="eyebrow">PLAYER PROFILE</div><strong id="playerRank">ROOKIE</strong><span id="playerLevel">LEVEL 1 · MAX MEMBER</span></div><div class="playeremblem" id="playerEmblem">✦</div></div><div class="playerbottom"><span>YOUR NEXT UNLOCK</span><strong id="playerProgress">100 XP TO LEVEL 2</strong></div><div class="missiontrack"><i id="playerProgressBar" style="width:0%"></i></div><div class="unlockrow" id="achievementBadges"></div></div>
-<div class="questcard"><div class="questtop"><span class="questtag">TODAY’S MAIN QUEST</span><span class="questreward">+25 XP</span></div><div class="questtitle" id="questTitle">Finish three tasks</div><div class="questdesc" id="questDesc">Three focused finishes. No busywork required.</div><div class="questbar"><i id="questFill" style="width:0%"></i></div><div class="questfoot"><span id="questProgress">0 / 3 completed</span><span id="questStatus">IN PROGRESS</span></div></div>
+
 <div class="sectiontop"><h2>Top priorities</h2><span class="count">MAX 3</span></div><div id="priorityList"></div>
 <div class="progress" id="dayProgress" aria-label="Daily task progress"></div>
 <div class="sectiontop"><h2>Today's focus</h2><span class="count" id="todayCount">0 / 0</span></div>
@@ -100,6 +168,7 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-a
 <div class="sectiontop"><h2>Weekly performance</h2><span class="count">LAST 7 DAYS</span></div><div class="card" id="weeklyCard"><div class="empty">Your weekly recap will appear here.</div></div>
 <div class="sectiontop"><h2>Daily note</h2><span class="count">JOURNAL</span></div>
 <div class="card"><textarea class="journalbox" id="quickNote" placeholder="What’s on your mind today?"></textarea><button class="save" id="saveNote">Save entry</button></div>
+
 </section>
 <section class="view" id="quests">
 <div class="eyebrow">MAX / MISSION CONTROL</div><h1>Quests.</h1><p class="sub">Real progress. Clear objectives. Earn your rank.</p>
