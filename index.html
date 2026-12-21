@@ -131,7 +131,7 @@ nav{position:fixed;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-a
 #battle .card:first-of-type{border-radius:22px;background:radial-gradient(circle at 95% 0%,rgba(185,255,88,.16),transparent 35%),linear-gradient(130deg,#1d2b22,#111a22);padding:21px}
 #battle .commandgrid .metric{border-radius:15px}
 nav{padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(7,10,16,.97)}
-.navinner{width:min(100%,620px);padding:4px;background:#111927;border:1px solid #26344a;border-radius:18px;gap:2px;grid-template-columns:repeat(8,minmax(0,1fr))}
+.navinner{width:min(100%,620px);padding:4px;background:#111927;border:1px solid #26344a;border-radius:18px;gap:2px;grid-template-columns:repeat(7,minmax(0,1fr))}
 .tab{padding:9px 0;border-radius:13px;gap:4px;font-size:8px}
 .tab.active{background:linear-gradient(180deg,rgba(185,255,88,.14),rgba(185,255,88,.045));color:var(--accent)}
 .tab .ico{font-size:17px}
@@ -222,12 +222,172 @@ nav{background:rgba(6,9,15,.92);border:0;padding:8px 12px calc(12px + env(safe-a
  #journal #entries{grid-template-columns:1fr}
 }
 @media(min-width:701px){.view:not(#today){max-width:920px;margin:0 auto}}
-/* Earn */ .earnhero{border:1px solid #4d6240;border-radius:23px;padding:21px;background:linear-gradient(135deg,#1c2a20,#111a23);margin-top:20px}.earnmetrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.earnmetric{border:1px solid #2c3b50;background:#111927;border-radius:15px;padding:14px}.earnmetric strong{display:block;font-size:25px}.earnmetric span{font-size:8px;color:#8997ad;letter-spacing:1px}.earnstatus{border:1px solid #39465a;background:#121b29;border-radius:13px;padding:12px;font-size:10px;color:#bdc9db;line-height:1.5}.earnrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #263247}.earnrowcopy{flex:1}.earnrowcopy strong{display:block;font-size:12px}.earnrowcopy span{font-size:9px;color:#8997ad}.earnamount{font-size:13px;font-weight:850;color:#d9ffb5}.earnform{display:grid;grid-template-columns:1fr 105px;gap:8px;margin-top:12px}.earnform button{grid-column:1/-1;min-height:43px}</style></head>
+/* Earn */ .earnhero{border:1px solid #4d6240;border-radius:23px;padding:21px;background:linear-gradient(135deg,#1c2a20,#111a23);margin-top:20px}.earnmetrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.earnmetric{border:1px solid #2c3b50;background:#111927;border-radius:15px;padding:14px}.earnmetric strong{display:block;font-size:25px}.earnmetric span{font-size:8px;color:#8997ad;letter-spacing:1px}.earnstatus{border:1px solid #39465a;background:#121b29;border-radius:13px;padding:12px;font-size:10px;color:#bdc9db;line-height:1.5}.earnrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #263247}.earnrowcopy{flex:1}.earnrowcopy strong{display:block;font-size:12px}.earnrowcopy span{font-size:9px;color:#8997ad}.earnamount{font-size:13px;font-weight:850;color:#d9ffb5}.earnform{display:grid;grid-template-columns:1fr 105px;gap:8px;margin-top:12px}.earnform button{grid-column:1/-1;min-height:43px}
+/* MAX v14 — complete visual redesign */
+:root{
+ --bg:#080a0b;--surface:#111516;--surface2:#171d1d;--line:#293130;
+ --ink:#f4f7f3;--muted:#929b96;--accent:#c8ff57;--violet:#a78bfa;--blue:#82a7ff;
+ --radius:24px;color-scheme:dark
+}
+html{background:#080a0b}
+body{
+ background:
+ radial-gradient(ellipse at 75% -15%,rgba(200,255,87,.105),transparent 31%),
+ radial-gradient(ellipse at 2% 32%,rgba(130,167,255,.07),transparent 28%),
+ linear-gradient(145deg,#090c0c 0%,#080a0b 55%,#0b1010 100%);
+ color:var(--ink);letter-spacing:-.25px
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 82%);z-index:-1}
+.app{max-width:1320px;padding:0 34px calc(120px + env(safe-area-inset-bottom))}
+header{height:82px;border-bottom:1px solid rgba(255,255,255,.075);display:flex;align-items:center}
+.brand-lockup{display:flex;align-items:center;gap:12px}
+.brand-symbol{width:39px;height:39px;border-radius:13px;background:var(--accent);color:#0b1007;display:grid;place-items:center;font-size:22px;font-weight:1000;letter-spacing:-2px;box-shadow:0 0 34px rgba(200,255,87,.16)}
+.brand-copy{display:flex;flex-direction:column;gap:1px}
+.logo{font-size:20px;letter-spacing:5px;line-height:1}
+.logo span{color:var(--accent);text-shadow:none}
+.brand-caption{font-size:7px;letter-spacing:1.45px;color:#77827c;font-weight:850;margin-top:5px}
+.header-meta{display:flex;align-items:center;gap:20px}
+.header-live{display:flex;align-items:center;gap:7px;color:#9ba69f;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.header-live i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 11px var(--accent)}
+.date{font-size:9px;color:#84908a;letter-spacing:1.4px}
+main{padding:34px 0 52px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:var(--accent);font-weight:950}
+h1{font-size:clamp(46px,7vw,76px);line-height:.94;letter-spacing:-5px;font-weight:950}
+.sub{font-size:14px;color:#9aa59e;max-width:520px}
+.today-mast{margin-bottom:27px;align-items:flex-end}
+.today-mast h1{font-size:clamp(52px,7vw,82px);letter-spacing:-6px;margin:10px 0 7px}
+.today-mast .sub{font-size:15px;max-width:460px}
+.mast-chip{font-size:8px;color:#8d9991;letter-spacing:1.5px}
+.live-dot{background:var(--accent);box-shadow:0 0 14px rgba(200,255,87,.8)}
+.today-hero .questcard{
+ min-height:250px;padding:32px;border-radius:30px;border:1px solid rgba(200,255,87,.22);
+ background:radial-gradient(ellipse at 88% 8%,rgba(200,255,87,.22),transparent 34%),radial-gradient(ellipse at 70% 110%,rgba(130,167,255,.12),transparent 45%),linear-gradient(125deg,#202a20 0%,#141c19 48%,#101719 100%);
+ box-shadow:0 24px 70px rgba(0,0,0,.28);justify-content:center
+}
+.today-hero .questtag{color:#d9f9aa;letter-spacing:2px}
+.today-hero .questtitle{font-size:clamp(32px,5vw,52px);letter-spacing:-2.2px;line-height:1.02;max-width:660px;margin:22px 0 8px}
+.today-hero .questdesc{font-size:14px;color:#b5c2b4;max-width:530px}
+.today-hero .questreward{border-color:rgba(200,255,87,.35);background:rgba(200,255,87,.1);font-size:10px;padding:8px 12px}
+.today-hero .questbar{height:7px;background:rgba(255,255,255,.1);max-width:720px}
+.today-hero .questbar i{background:linear-gradient(90deg,#9bdc42,#d8ff8a)}
+.today-hero .questfoot{color:#b6c3b2;font-size:10px}
+.home-grid{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:18px;margin-top:19px}
+.home-main,.home-aside{gap:16px}
+.home-panel,.card,.questboardcard,#tasks #allTasks,#habits #habitList,#goals #goalList{
+ background:linear-gradient(145deg,rgba(20,27,26,.96),rgba(13,18,18,.98));
+ border:1px solid rgba(177,198,184,.12);border-radius:23px;box-shadow:0 15px 40px rgba(0,0,0,.13)
+}
+.home-panel{padding:21px 22px}
+.sectiontop{margin:28px 0 13px}
+.sectiontop h2{font-size:15px;letter-spacing:-.5px;font-weight:850}
+.count{font-size:8px;letter-spacing:1.5px;color:#87948c}
+.playercard{
+ border:1px solid rgba(200,255,87,.22);
+ background:radial-gradient(circle at 95% 0%,rgba(200,255,87,.13),transparent 34%),linear-gradient(125deg,#1d2a20,#111a18 65%,#111719);
+ border-radius:23px;box-shadow:0 16px 42px rgba(0,0,0,.2);padding:20px
+}
+.playeravatar{background:linear-gradient(145deg,#e4ffb7,#a9e84c);box-shadow:0 8px 28px rgba(200,255,87,.16)}
+.playeridentity strong{font-size:24px;letter-spacing:-.5px}
+.playeremblem{border-radius:15px;background:rgba(200,255,87,.08);color:#dcffad;border-color:rgba(200,255,87,.27)}
+.unlock{border-color:#344139;background:#151d19;color:#8c9b8d}
+.unlock.earned{background:#293a20;border-color:#789b4c;color:#e4ffbe}
+.overview-label{font-size:9px;letter-spacing:1.8px;color:#dce7df}
+.overview-label span{color:#78867d}
+.metric,.weekstat{background:linear-gradient(145deg,#192220,#111716);border:1px solid rgba(177,198,184,.13);border-radius:18px}
+.metric:after{border-color:rgba(200,255,87,.13);box-shadow:0 0 0 12px rgba(200,255,87,.025),0 0 0 25px rgba(200,255,87,.015)}
+.metric strong{font-size:34px;letter-spacing:-2.5px}
+.metric span{color:#91a097}
+.xpbox{background:#111817;border-color:rgba(200,255,87,.17);border-radius:17px}
+.xpbar{background:#2a3530}.xpbar i{background:linear-gradient(90deg,#91ce3d,var(--accent));box-shadow:0 0 14px rgba(200,255,87,.2)}
+.focuspanel{border:1px solid rgba(130,167,255,.22);border-radius:25px;background:radial-gradient(circle at 95% 0%,rgba(130,167,255,.19),transparent 38%),linear-gradient(145deg,#182322,#101718 75%);box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.focustag{color:#b9cbff}
+.focusmode{background:#1a2928;border-color:#52665d;color:#d6e5d8}
+.focustime{font-size:clamp(58px,9vw,84px);letter-spacing:-6px}
+.focusprimary,.add,.save{background:var(--accent);color:#10170a;border-radius:13px;box-shadow:0 8px 24px rgba(200,255,87,.13)}
+.focussecondary,.smallbtn{background:#1a2421;border-color:#35433b;color:#d3ddd5;border-radius:12px}
+.task{border-color:rgba(177,198,184,.1);padding:16px 5px}
+.check{background:#141c19;border-color:#53645a;border-radius:8px}
+.task.done .check{background:var(--accent);border-color:var(--accent)}
+.taskname{font-size:14px}
+.field{background:#0d1312;border:1px solid #303d36;border-radius:14px;padding:14px;color:#f4f7f3}
+.field:focus{border-color:#a8d95c;box-shadow:0 0 0 3px rgba(200,255,87,.09)}
+.add{min-width:70px;padding:0 18px}
+.questhero{border:1px solid rgba(200,255,87,.22);background:radial-gradient(circle at 90% 0%,rgba(200,255,87,.18),transparent 38%),linear-gradient(135deg,#202c20,#111b18);border-radius:28px}
+.questhero h2{font-size:clamp(30px,5vw,46px);letter-spacing:-2px}
+.questboardcard{padding:17px}
+.questglyph{background:#26351e;border-color:#566d3d;color:#dcffad;border-radius:14px}
+.questclaim{background:#29391e;border-color:#627e43;color:#e6ffc9;border-radius:12px}
+#battle .card:first-of-type{border-color:rgba(200,255,87,.22);background:radial-gradient(circle at 95% 0%,rgba(200,255,87,.18),transparent 38%),linear-gradient(130deg,#202c20,#111b19)}
+#battle #rankLadder{background:#111918;border-color:rgba(177,198,184,.13);border-radius:22px}
+#journal .card{padding:24px}
+.journalbox{font-size:14px;line-height:1.7}
+.entry{border-color:rgba(177,198,184,.1);padding:17px 2px}
+.entrydate{color:var(--accent)}
+nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255,.07);backdrop-filter:blur(26px);padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.navinner{width:min(100%,780px);padding:5px;background:rgba(20,28,26,.96);border:1px solid rgba(190,210,194,.14);border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.4);grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tab{font-size:9px;font-weight:850;color:#819087;border-radius:16px;padding:11px 2px;gap:5px}
+.tab .ico{font-size:19px}
+.tab.active{background:linear-gradient(145deg,#d4ff83,#a9e844);color:#11180a;box-shadow:0 7px 20px rgba(200,255,87,.15)}
+.tab.active .ico{filter:none}
+.toast{background:var(--accent);color:#10170a;box-shadow:0 10px 30px rgba(200,255,87,.18)}
+/* Responsive command rail and mobile dock */
+@media(min-width:980px){
+ .app{margin-left:112px;margin-right:34px;max-width:calc(100% - 146px);padding-left:26px;padding-right:26px}
+ nav{position:fixed;left:18px;top:50%;bottom:auto;right:auto;transform:translateY(-50%);width:76px;padding:8px;background:transparent;border:0}
+ .navinner{width:76px;display:flex;flex-direction:column;gap:7px;padding:7px;border-radius:24px}
+ .tab{width:100%;min-height:58px;font-size:8px;padding:9px 2px}
+ .tab .ico{font-size:20px}
+ main{padding-top:40px}
+ .today-hero .questcard{min-height:270px}
+}
+@media(max-width:700px){
+ .app{padding:0 16px calc(112px + env(safe-area-inset-bottom))}
+ header{height:68px}
+ .brand-symbol{width:34px;height:34px;border-radius:11px;font-size:20px}
+ .brand-caption{font-size:6px;letter-spacing:1px}
+ .header-live{display:none}
+ .header-meta{gap:0}
+ main{padding:25px 0 32px}
+ .today-mast{display:block;margin-bottom:20px}
+ .today-mast h1{font-size:clamp(50px,14vw,66px);letter-spacing:-4.5px}
+ .mast-chip{margin-top:13px}
+ .today-hero .questcard{min-height:225px;padding:22px 19px;border-radius:24px}
+ .today-hero .questtitle{font-size:34px;letter-spacing:-1.6px}
+ .home-grid{display:flex;flex-direction:column;gap:12px}
+ .home-main,.home-aside{width:100%;gap:12px}
+ .home-panel{padding:15px 15px;border-radius:20px}
+ .home-aside .playercard{padding:16px}
+ .overview-grid{gap:8px}
+ .metric{min-height:76px;padding:12px}
+ .metric strong{font-size:29px}
+ .focuspanel{padding:18px 14px}
+ .focustime{font-size:65px}
+ .focusfoot{font-size:8px}
+ .questhero{padding:21px}
+ #quests #dailyQuestBoard,#quests #customQuestBoard,#battle #challengeList{grid-template-columns:1fr}
+ .navinner{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:19px;padding:4px;gap:1px}
+ .tab{font-size:8px;padding:9px 0;gap:4px}
+ .tab .ico{font-size:17px}
+ .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+ .app{padding-left:12px;padding-right:12px}
+ .tab{font-size:7px}
+ .tab .ico{font-size:16px}
+ .brand-caption{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .view.active{animation:pageIn .32s cubic-bezier(.2,.75,.25,1)}
+ .questcard,.playercard,.home-panel,.card,.questboardcard{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+ .questboardcard:active,.home-panel:active{transform:scale(.995)}
+}
+@keyframes pageIn{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
+</style></head>
 <body><div class="app">
-<header><div class="logo">M<span>A</span>X</div><div class="date" id="date"></div></header>
+<header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
 <main>
 <section class="view active" id="today">
-<div class="today-mast"><section class="view active" id="today">
+<div class="today-mast">
 <div class="eyebrow">MAX / COMMAND CENTRE</div><h1 id="greeting">Today.</h1><p class="sub" id="todaySub">Plan with intent. Finish what matters.</p>
 <div class="mast-chip"><span class="live-dot"></span> PERSONAL OPERATING SYSTEM <span class="mast-date" id="mastDate"></span></div></div>
 <div class="today-hero"><div class="questcard"><div class="questtop"><span class="questtag">TODAY’S MAIN QUEST</span><span class="questreward">+25 XP</span></div><div class="questtitle" id="questTitle">Finish three tasks</div><div class="questdesc" id="questDesc">Three focused finishes. No busywork required.</div><div class="questbar"><i id="questFill" style="width:0%"></i></div><div class="questfoot"><span id="questProgress">0 / 3 completed</span><span id="questStatus">IN PROGRESS</span></div></div>
@@ -283,7 +443,7 @@ nav{background:rgba(6,9,15,.92);border:0;padding:8px 12px calc(12px + env(safe-a
 <div class="sectiontop"><h2>Rank ladder</h2><span class="count">SEASON 01</span></div><div id="rankLadder"></div>
 <p class="notice">MAX rewards completed actions, not time spent in the app. Your XP and rank do not reset when a season changes.</p>
 </section>
-<section class="view" id="earn"><div class="eyebrow">MAX REWARDS · EARN</div><h1>Earn.</h1><p class="sub">A transparent home for real rewards. No pretend offers.</p><div class="earnhero"><div class="eyebrow">REWARDS CONTROL CENTRE</div><h2>Make progress count.</h2><p>Live offers and cash payouts are not connected yet.</p></div><div class="earnmetrics"><div class="earnmetric"><strong id="earnTotal">$0.00</strong><span>RECEIVED PAYOUTS LOGGED</span></div><div class="earnmetric"><strong id="earnCount">0</strong><span>PAYOUT RECORDS</span></div></div><div class="earnstatus"><strong>Provider connection: not enabled.</strong> This version records payouts already received. It does not process payments.</div><div class="sectiontop"><h2>Rewards categories</h2><span class="count">PLANNED</span></div><div class="card"><strong>Surveys & research</strong><p class="notice">Only age-eligible, approved offers will appear here.</p></div><div class="card"><strong>Game & app rewards</strong><p class="notice">Completions must be verified by the rewards partner.</p></div><div class="card"><strong>App testing & digital tasks</strong><p class="notice">Task terms and reward amounts must be clear.</p></div><div class="sectiontop"><h2>Log a payout received</h2></div><div class="card"><p class="notice">Only record money after it has actually reached you. This does not request or process a payment.</p><div class="earnform"><input class="field" id="earnSource" maxlength="60" placeholder="Where it came from"><input class="field" id="earnAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="$ amount"><button class="add" id="earnLog">Log received payout</button></div></div><div class="sectiontop"><h2>Payout history</h2><span class="count" id="earnHistoryCount">0 RECORDS</span></div><div class="card" id="earnHistory"><div class="empty">Your received payouts will appear here.</div></div><p class="notice">Live rewards require an approved partner, secure accounts, server-side completion verification and payout arrangements. Provider age rules apply.</p></section>
+
 </main></div>
 <nav><div class="navinner">
 <button class="tab active" data-view="today"><span class="ico">◦</span>Today</button>
@@ -293,7 +453,6 @@ nav{background:rgba(6,9,15,.92);border:0;padding:8px 12px calc(12px + env(safe-a
 <button class="tab" data-view="journal"><span class="ico">✎</span>Journal</button>
 <button class="tab" data-view="goals"><span class="ico">◎</span>Goals</button>
 <button class="tab" data-view="battle"><span class="ico">✦</span>Battle</button>
-<button class="tab" data-view="earn"><span class="ico">＄</span>Earn</button>
 </div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id),key='max_personal_v1';
@@ -318,7 +477,7 @@ document.querySelectorAll('[data-hdelete]').forEach(b=>b.onclick=()=>{state.habi
 $('entries').innerHTML=state.entries.length?state.entries.map(e=>'<div class="entry"><div class="entrydate">'+esc(e.date)+'</div><div class="entrytext">'+esc(e.text)+'</div></div>').join(''):'<div class="empty">Your entries will appear here.</div>';$('entryCount').textContent=state.entries.length+' SAVED';
 $('goalList').innerHTML=state.goals.length?state.goals.map(g=>'<div class="goal"><div class="goalhead"><span>'+esc(g.name)+'</span><span>'+g.progress+'%</span></div><div class="goalbar"><i style="width:'+g.progress+'%"></i></div><div class="goalactions"><button class="smallbtn" data-minus="'+g.id+'">− 10%</button><button class="smallbtn" data-plus="'+g.id+'">+ 10%</button><button class="smallbtn" data-gdelete="'+g.id+'">Remove</button></div></div>').join(''):'<div class="empty">Add a goal you want to make progress on.</div>';$('goalCount').textContent=state.goals.length+' ACTIVE';
 document.querySelectorAll('[data-plus],[data-minus]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>String(x.id)=== (b.dataset.plus||b.dataset.minus));g.progress=Math.max(0,Math.min(100,g.progress+(b.dataset.plus?10:-10)));persist();render()});document.querySelectorAll('[data-gdelete]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>String(g.id)!==b.dataset.gdelete);persist();render()});
-renderWeekly();renderBattle();renderIdentity(todays,done);renderQuestBoard();renderEarn();
+renderWeekly();renderBattle();renderIdentity(todays,done);renderQuestBoard();
 }
 function renderIdentity(todays,done){
  const xp=Number(state.xp)||0,level=Math.floor(xp/100)+1,within=xp%100;
@@ -371,22 +530,6 @@ function renderQuestBoard(){
 }
 $('customQuestAdd').onclick=()=>{const v=$('customQuestInput').value.trim();if(!v)return;state.customQuests.unshift({id:Date.now()+Math.random(),name:v,done:false});$('customQuestInput').value='';persist();render();showToast('Mission added')};
 $('customQuestInput').onkeydown=e=>{if(e.key==='Enter')$('customQuestAdd').click()};
-function renderEarn(){
- const entries=state.earnEntries||[];
- const total=entries.reduce((n,e)=>n+(Number(e.amount)||0),0);
- $('earnTotal').textContent='$'+total.toFixed(2);
- $('earnCount').textContent=String(entries.length);
- $('earnHistoryCount').textContent=entries.length+' RECORDS';
- $('earnHistory').innerHTML=entries.length?entries.map(e=>'<div class="earnrow"><div class="earnrowcopy"><strong>'+esc(e.source)+'</strong><span>'+esc(e.date)+'</span></div><div class="earnamount">+$'+Number(e.amount).toFixed(2)+'</div><button data-earn-delete="'+e.id+'">×</button></div>').join(''):'<div class="empty">Your received payouts will appear here.</div>';
- document.querySelectorAll('[data-earn-delete]').forEach(b=>b.onclick=()=>{state.earnEntries=state.earnEntries.filter(e=>String(e.id)!==b.dataset.earnDelete);persist();renderEarn()});
-}
-$('earnLog').onclick=()=>{
- const source=$('earnSource').value.trim();
- const amount=Number($('earnAmount').value);
- if(!source||!Number.isFinite(amount)||amount<=0){showToast('Enter a source and valid amount');return}
- state.earnEntries.unshift({id:Date.now()+Math.random(),source:source,amount:Number(amount.toFixed(2)),date:new Date().toLocaleDateString()});
- $('earnSource').value='';$('earnAmount').value='';persist();renderEarn();showToast('Payout record saved');
-};
 function renderWeekly(){
  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
  const keys=days.map(d=>d.toLocaleDateString('en-CA'));
