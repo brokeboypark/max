@@ -524,7 +524,7 @@ nav{z-index:20;background:rgba(8,11,10,.9);border-top:1px solid rgba(255,255,255
 <div class="trophy-topline"><span class="eyebrow">MAX / ACHIEVEMENT ARCHIVE</span><span class="trophy-season">COLLECTION 001</span></div>
 <div class="trophy-heading"><div><h1>Trophy Room<span>.</span></h1><p class="sub">Proof of work. Every badge is earned, never handed out.</p></div><div class="trophy-emblem">⬡</div></div>
 <div class="trophy-hero"><div class="trophy-hero-copy"><div class="eyebrow">YOUR COLLECTION</div><div class="trophy-total"><strong id="badgeUnlocked">0</strong><span> / <b id="badgeTotal">25</b> UNLOCKED</span></div><div class="trophy-progress"><i id="badgeProgress"></i></div><div class="trophy-next" id="badgeNext">Your first achievement is waiting.</div></div><div class="trophy-hero-medal"><div class="medal-ring"><span>MAX</span><b>✦</b></div><small>THE COLLECTION</small></div></div>
-<div class="trophy-stats"><div><strong id="badgeCommon">0</strong><span>COMMON</span></div><div><strong id="badgeRare">0</strong><span>RARE+</span></div><div><strong id="badgeLocked">25</strong><span>LOCKED</span></div></div>
+<div class="trophy-stats"><div><strong id="badgeCommon">0</strong><span>COMMON+</span></div><div><strong id="badgeRare">0</strong><span>RARE+</span></div><div><strong id="badgeLocked">25</strong><span>LOCKED</span></div></div>
 <div class="trophy-section-head"><div><div class="eyebrow">THE ARCHIVE</div><h2>All achievements</h2></div><span class="trophy-count" id="badgeCountLabel">0 / 25</span></div>
 <div class="badge-filters" id="badgeFilters"></div><div class="badge-grid" id="badgeGrid"></div>
 <div class="trophy-footnote">Badges unlock from recorded MAX activity on this device. Your achievements stay saved with your MAX data backup.</div>
@@ -620,9 +620,9 @@ function renderBadges(){
  let stats=getBadgeStats(),newly=[];
  MAX_BADGES.forEach(b=>{if(!state.badges[b.id]&&b.test(stats)){state.badges[b.id]={unlockedAt:todayKey()};newly.push(b);stats.unlocked++}});
  if(newly.length){persist();showToast('BADGE UNLOCKED · '+newly[0].name)}
- const unlocked=MAX_BADGES.filter(b=>!!state.badges[b.id]),rare=unlocked.filter(b=>['RARE','EPIC','LEGENDARY'].includes(b.rarity)).length,next=MAX_BADGES.find(b=>!state.badges[b.id]);
+ const unlocked=MAX_BADGES.filter(b=>!!state.badges[b.id]),common=unlocked.filter(b=>['COMMON','UNCOMMON'].includes(b.rarity)).length,rare=unlocked.filter(b=>['RARE','EPIC','LEGENDARY'].includes(b.rarity)).length,next=MAX_BADGES.find(b=>!state.badges[b.id]);
  $('badgeUnlocked').textContent=unlocked.length;$('badgeTotal').textContent=MAX_BADGES.length;$('badgeProgress').style.width=(unlocked.length/MAX_BADGES.length*100)+'%';
- $('badgeCommon').textContent=unlocked.length-rare;$('badgeRare').textContent=rare;$('badgeLocked').textContent=MAX_BADGES.length-unlocked.length;$('badgeCountLabel').textContent=unlocked.length+' / '+MAX_BADGES.length+' COLLECTED';
+ $('badgeCommon').textContent=common;$('badgeRare').textContent=rare;$('badgeLocked').textContent=MAX_BADGES.length-unlocked.length;$('badgeCountLabel').textContent=unlocked.length+' / '+MAX_BADGES.length+' COLLECTED';
  $('badgeNext').textContent=next?'NEXT UP · '+next.name+' — '+next.hint:'Collection complete. You have every MAX badge.';
  const recent=unlocked.slice(-4).reverse();
  $('achievementBadges').innerHTML=recent.length?recent.map(b=>'<span class="unlock earned"><b>'+b.icon+'</b>'+b.name+'</span>').join(''):'<span class="shelf-empty">Your first badge is waiting in the Trophy Room.</span>';
