@@ -847,6 +847,66 @@ nav{position:fixed;z-index:50;bottom:0;top:auto;left:0;right:0;padding:8px 12px 
 @media(max-width:390px){.max-home-rail{display:flex}.max-card-heading h2{font-size:19px}.pulse-item time{font-size:7px}}
 @media(min-width:900px){.app{max-width:1160px}.max-home-shell{grid-template-columns:minmax(0,1.5fr) minmax(300px,.75fr)}}
 
+
+/* MAX CHROME IDENTITY — visual refresh; application logic intentionally untouched */
+:root{--bg:#050505;--surface:#101113;--surface2:#17191c;--line:#34373c;--ink:#f4f5f7;--muted:#969ba3;--accent:#c8cbd0;--violet:#9b9eaa;--blue:#aab4c3;--radius:22px;color-scheme:dark}
+html,body{background:#050505!important}
+body{background:radial-gradient(ellipse at 50% -22%,rgba(190,202,220,.14),transparent 43%),radial-gradient(ellipse at 100% 40%,rgba(95,117,151,.08),transparent 34%),linear-gradient(180deg,#08090b,#050505 70%)!important;color:#f3f4f6}
+header{border-bottom:1px solid rgba(205,215,230,.15);height:76px}
+.brand-lockup{display:flex;align-items:center;gap:11px}
+.brand-symbol{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#f8fafc 0%,#aeb4bd 24%,#30343b 48%,#e9edf3 70%,#777e89 100%);color:#090a0c!important;display:grid;place-items:center;font-size:0!important;font-weight:950;position:relative;overflow:hidden;box-shadow:inset 0 1px 2px #fff8,0 5px 20px #b7c9e526}
+.brand-symbol:before{content:"";position:absolute;inset:2px;border-radius:11px;background:linear-gradient(145deg,#111317,#050506 65%);opacity:.94}
+.brand-symbol:after{content:"M";position:relative;font-size:24px;font-weight:950;line-height:1;color:#e7ebf1;text-shadow:0 1px 2px #000,0 0 12px #cbd8ed88}
+.logo{font-size:19px;letter-spacing:5px;color:#f4f5f7;text-shadow:0 0 18px #dbe5f522}
+.logo span{color:#b9c5d5!important;text-shadow:0 0 16px #b9c5d555!important}
+.brand-caption{font-size:7px;letter-spacing:1.45px;color:#737b87;font-weight:850;margin-top:2px}
+.header-live{color:#aeb5c0!important}
+.header-live i,.live-dot{background:#d6dce5!important;box-shadow:0 0 10px #d6dce588!important}
+.date,.count,.sub,.notice,.quiet{color:#9298a2}
+.eyebrow,.questtag,.focustag{color:#c2c9d3!important}
+h1{color:#f5f6f8;text-shadow:0 8px 40px #d6dce514}
+.metric,.card,.questboardcard,.weekstat{background:linear-gradient(145deg,rgba(29,31,35,.96),rgba(13,14,16,.98))!important;border-color:#34383f!important;box-shadow:inset 0 1px #ffffff0b,0 12px 30px #0005}
+.metric:after{border-color:#dce5f018;box-shadow:0 0 0 12px #dce5f008,0 0 0 25px #dce5f005}
+.metric strong{color:#f3f5f8}
+.xpbox{background:linear-gradient(110deg,#1a1c20,#101113)!important;border-color:#3c4149!important}
+.xphead strong{color:#e3e7ed}
+.xpbar{background:#343941}.xpbar i{background:linear-gradient(90deg,#737e8d,#e5e9ef)!important;box-shadow:0 0 12px #dbe4f033}
+.focuspanel,#focusPanel{background:radial-gradient(circle at 94% 5%,#b8c5d51b,transparent 36%),linear-gradient(145deg,#252a31,#111316 72%)!important;border:1px solid #505862!important;box-shadow:0 18px 45px #0007}
+.focusmode,.focussecondary{background:#20242a!important;border-color:#505762!important;color:#d8dce3!important}
+.focusprimary,.add,.save{background:linear-gradient(135deg,#f4f6f8,#aeb5bf)!important;color:#111317!important;border-color:#e0e4e9!important;box-shadow:0 7px 22px #dbe3ef18!important}
+.playercard,.questcard,.questhero,#battle .card:first-of-type{background:radial-gradient(circle at 92% 0%,#cbd8e51a,transparent 35%),linear-gradient(135deg,#24282e,#111316 72%)!important;border-color:#4b515b!important;box-shadow:0 18px 44px #0007!important}
+.playercard:after,.questhero:after{border-color:#dce5f01a;box-shadow:0 0 0 18px #dce5f008,0 0 0 40px #dce5f005}
+.playeravatar{background:linear-gradient(145deg,#f3f5f8,#8e97a4)!important;color:#101216!important;box-shadow:0 8px 25px #d4dce522!important}
+.playeridentity .eyebrow,.playeridentity span,.playerbottom span,.questdesc,.questhero p{color:#aeb5c0!important}
+.playeremblem,.questglyph{background:linear-gradient(145deg,#292e35,#15181c)!important;border-color:#626b78!important;color:#e0e5ec!important}
+.unlock{background:#171a1e!important;border-color:#3d434c!important;color:#969eaa!important}
+.unlock.earned{background:#292e35!important;border-color:#8b95a2!important;color:#edf0f4!important}
+.questreward,.questclaim{background:linear-gradient(135deg,#30363f,#171a1e)!important;border-color:#697381!important;color:#e8ecf2!important}
+.questbar{background:#343a43}.questbar i{background:linear-gradient(90deg,#8c98a7,#edf1f5)!important}
+.task{border-color:#292d33}.check{background:#191c20;border-color:#69717d;color:#111}
+.task.done .check,.daydot.done{background:linear-gradient(135deg,#f0f2f5,#9da6b2)!important;border-color:#e1e5eb!important;color:#111!important}
+.task.done .taskname{color:#858c96}
+.star.on{color:#d9dee6!important}
+.field{background:#101215;border-color:#383e47;color:#f3f5f7}
+.field:focus{border-color:#9da9b8;box-shadow:0 0 0 3px #b9c5d51a}
+.goalbar i,.missiontrack i{background:linear-gradient(90deg,#788596,#e2e7ed)!important}
+.smallbtn,.dataactions button{background:#1b1f24;border-color:#414852;color:#d7dce4}
+.priority:first-child{color:#e1e5eb}
+.weekbar{background:linear-gradient(180deg,#e5e9ef,#707b89)!important}
+nav{background:rgba(5,6,8,.94)!important;border-top:1px solid #ffffff19!important;backdrop-filter:blur(28px)}
+.navinner{background:linear-gradient(145deg,#1b1e23,#0d0f12)!important;border-color:#3c424b!important;box-shadow:0 8px 35px #0009,inset 0 1px #ffffff0c}
+.tab{color:#777f8b}.tab.active{color:#f1f3f6!important;background:linear-gradient(180deg,#ffffff20,#ffffff08)!important}
+.tab.active .ico{filter:drop-shadow(0 0 8px #e5ebf055)!important}
+.toast{background:linear-gradient(135deg,#f0f2f5,#aeb6c1)!important;color:#111317!important;box-shadow:0 10px 30px #dce5f01e!important}
+.max-card{background:linear-gradient(145deg,#191c20,#0d0f12)!important;border-color:#373d46!important;box-shadow:inset 0 1px #ffffff09,0 15px 35px #0006!important}
+.max-live-pill{background:#272c33!important;border-color:#596371!important;color:#e2e7ee!important}
+.max-live-pill i{background:#d7dde5!important;box-shadow:0 0 9px #d7dde588!important}
+.shortcut-icon{background:linear-gradient(145deg,#303640,#14171b)!important;border-color:#525b68!important;color:#e1e6ed!important}
+.max-pulse-card,.max-work-card,.max-profile-card,.max-momentum-card,.max-focus-card,.max-recap-card{border-color:#353b44!important}
+.pulse-icon{background:#242a32!important;color:#e1e6ed!important;border-color:#4d5866!important}
+.pulse-empty>span{color:#dce2eb!important}
+@media(max-width:390px){.brand-caption{font-size:6px}.brand-symbol{width:36px;height:36px}}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
