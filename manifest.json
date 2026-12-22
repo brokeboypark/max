@@ -10,16 +10,10 @@
   "description": "Your personal command centre.",
   "icons": [
     {
-      "src": "./apple-touch-icon.png?v=max-png-2",
+      "src": "./apple-touch-icon.png?v=max-chrome-logo-3",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icon.svg?v=max-minimal-1",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
     }
   ]
 }
