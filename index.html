@@ -1142,6 +1142,64 @@ nav{padding-left:12px!important;padding-right:12px!important}
  .max-home-feed{gap:18px!important}
 }
 
+
+/* MAX visual rebuild — graphite analytics system */
+:root{color-scheme:dark;--bg:#08090b;--surface:#111316;--surface2:#181b20;--line:#282c33;--ink:#f3f5f7;--muted:#9299a3;--accent:#d7dce2;--violet:#aeb7c3;--blue:#739dff;--radius:20px}
+html,body{background:#08090b!important}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(95,132,214,.13),transparent 42%),#08090b!important;color:#f3f5f7}
+.app{max-width:1040px;padding-left:20px;padding-right:20px}
+header{height:70px;border-bottom:1px solid #202329}
+.logo{font-size:19px;letter-spacing:5px;color:#f5f6f7}.logo span{color:#aeb7c3;text-shadow:0 0 16px rgba(220,230,245,.2)}
+.date,.count{color:#737c89}
+.eyebrow{color:#8eaef8;letter-spacing:2px}
+h1{letter-spacing:-3px}
+.sub{color:#9ba2ad}
+.sectiontop{margin:26px 0 13px}.sectiontop h2{font-size:15px;color:#f0f2f5}
+.metric,.card,.weekstat,.questboardcard,#tasks #allTasks,#habits #habitList,#goals #goalList{background:linear-gradient(145deg,#15181d,#101215)!important;border:1px solid #292e36!important;box-shadow:0 12px 30px rgba(0,0,0,.13)}
+.metric{border-radius:18px;min-height:102px;padding:17px}.metric:after{border-color:rgba(125,157,220,.12);box-shadow:0 0 0 12px rgba(125,157,220,.025),0 0 0 25px rgba(125,157,220,.018)}
+.metric strong{font-size:34px;color:#f5f6f8}.metric span{color:#858d99}
+.xpbox{background:#14171b;border-color:#30353d;border-radius:16px}
+.xphead strong{color:#e9edf3}.xpbar{background:#292e36}.xpbar i{background:linear-gradient(90deg,#557fdb,#9bbaff);box-shadow:0 0 14px rgba(103,151,255,.28)}
+.focuspanel,#focusPanel{background:radial-gradient(circle at 95% 0%,rgba(83,126,219,.2),transparent 36%),linear-gradient(145deg,#171b22,#101215 70%)!important;border:1px solid #343b47!important;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.focustag{color:#9bb8ff}.focusmode{background:#1c2638;border-color:#3d5278;color:#c8d8ff}.focustime{color:#f4f6f9}.focusstatus,.focusfoot{color:#8e98a7}
+.focusactions button{border-radius:12px}.focusprimary{background:#dce3ec!important;color:#11151b!important;border-color:#dce3ec!important;box-shadow:none}.focussecondary{background:#20252d!important;color:#dce2ea!important;border-color:#414955!important}
+.playercard,.questcard,.questhero{background:linear-gradient(140deg,#171b21,#101316 70%)!important;border:1px solid #303740!important;box-shadow:0 14px 35px rgba(0,0,0,.2)!important}
+.playercard:after,.questhero:after{border-color:rgba(155,178,220,.12);box-shadow:0 0 0 18px rgba(155,178,220,.025),0 0 0 40px rgba(155,178,220,.018)}
+.playeravatar{background:linear-gradient(145deg,#f2f4f7,#8793a3)!important;color:#101317!important;box-shadow:none}
+.playeridentity .eyebrow{color:#9fbaff}.playeridentity span,.playerbottom span{color:#8c96a4}.playeremblem{border-color:#46505e;background:#20252c;color:#dbe2ec}
+.playerbottom strong{color:#dce5f5}
+.unlock{background:#171b20;border-color:#343b45;color:#89929e}.unlock.earned{background:#202832;border-color:#637caa;color:#e5edff}
+.questtag,.questreward{color:#a9c1ff}.questreward{border-color:#465a80;background:#1a2230}.questbar{background:#2a3039}.questbar i{background:linear-gradient(90deg,#557fdb,#a9c5ff)}
+.task{border-color:#252a31}.check{background:#171b20;border-color:#48515e}.task.done .check{background:#dce3ec;border-color:#dce3ec}.task.done .taskname{color:#7e8792}
+.field{background:#101317;border-color:#303740;color:#f1f3f6}.field:focus{border-color:#7899dc;box-shadow:0 0 0 3px rgba(120,153,220,.12)}
+.add,.save{background:#dce2e9!important;color:#101317!important;box-shadow:none!important}
+.goalbar,.missiontrack{background:#2a3038}.goalbar i,.missiontrack i{background:linear-gradient(90deg,#557fdb,#a9c5ff)}
+.smallbtn,.dataactions button{background:#171b20;border-color:#3a424d;color:#d4dbe5}
+.priority{border-color:#252a31}.priority:first-child{color:#a9c1ff}
+.weekstat{background:#14181d;border-color:#2c333d}.weekstat span{color:#8993a1}
+.weekbar{background:linear-gradient(180deg,#a9c5ff,#557fdb)}
+.questhero p,.questdesc{color:#a2aab5}.questglyph{background:#1a2230;border-color:#435778;color:#afc5ff}
+.questclaim{background:#202a3a;border-color:#526b99;color:#dce7ff}.questclaim:disabled{background:#171b20;border-color:#303740;color:#78818d}
+.today-mast{border-color:#252a31}.today-mast .sub{color:#a0a7b1}.mast-chip{color:#8b95a2}.live-dot{background:#8eafff;box-shadow:0 0 10px #6c96f5}
+.today-hero .questcard{background:radial-gradient(ellipse at 92% 0%,rgba(102,146,245,.19),transparent 36%),linear-gradient(125deg,#1c222c,#11151a 70%)!important;border-color:#394353!important}
+.today-hero .questreward{background:#202a3a;color:#b9ceff}
+.player-strip .playercard{background:linear-gradient(105deg,#171d25,#11151a 72%)!important}
+.overview-label{color:#dfe4eb}.overview-label span{color:#7e8998}
+.max-card{background:linear-gradient(145deg,#14171b,#0f1114)!important;border:1px solid #282e36!important;border-radius:22px!important;box-shadow:0 16px 38px rgba(0,0,0,.18)!important}
+.max-card-heading h2,.feed-section-heading h2{color:#f1f3f6}
+.max-live-pill{background:#1b2638!important;border-color:#354d77!important;color:#a9c4ff!important}
+.max-live-pill i{background:#8caeff!important}
+.max-shortcuts button{background:linear-gradient(145deg,#171b21,#111418)!important;border:1px solid #2b323b!important;border-radius:17px!important;color:#e8ebef!important}
+.shortcut-icon{background:#202733!important;color:#a9c1ff!important;border:1px solid #3a4c6a!important}
+.max-pulse-list .pulse-item{border-color:#272d35!important}.pulse-icon{background:#202733!important;color:#a9c1ff!important}
+.pulse-item p,.pulse-item time,.pulse-empty p{color:#8993a0!important}
+nav{background:rgba(8,9,11,.94)!important;border-top:1px solid #252a31!important}
+.navinner{background:rgba(20,23,28,.96)!important;border:1px solid #303640!important;box-shadow:0 12px 35px rgba(0,0,0,.32)!important}
+.tab{color:#7e8793}.tab.active{background:linear-gradient(180deg,rgba(131,166,239,.18),rgba(131,166,239,.045))!important;color:#c5d7ff!important}
+.tab.active .ico{filter:drop-shadow(0 0 8px rgba(131,166,239,.35))}
+.toast{background:#dce3ec;color:#11151a;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){.max-home-shell{gap:16px}.max-home-feed,.max-home-rail{gap:16px}}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
