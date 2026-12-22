@@ -1064,6 +1064,84 @@ button:active{transform:scale(.97)!important;filter:brightness(.94)!important}
  .tab{font-size:7px!important}
 }
 
+
+/* MAX v24 — finish the home-screen component system */
+.max-home-shell{gap:18px!important}
+.max-home-feed,.max-home-rail{min-width:0!important}
+.max-home-feed{gap:16px!important}
+.today-mast{margin-bottom:13px!important;padding-bottom:14px!important}
+.today-mast h1{margin-top:8px!important}
+.today-mast .eyebrow{color:#9da7b4!important}
+.today-hero{margin-bottom:2px!important}
+.max-shortcuts{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;margin:0!important
+}
+.max-shortcuts button{
+ min-height:102px!important;padding:12px 4px 10px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;border-radius:16px!important;
+ background:linear-gradient(150deg,#1a1e23,#101215)!important;
+ border:1px solid #343b45!important;color:#edf0f4!important;
+ box-shadow:inset 0 1px #ffffff0a,0 7px 18px #0003!important
+}
+.max-shortcuts button:active{background:#272d35!important}
+.max-shortcuts .shortcut-icon{
+ width:35px!important;height:35px!important;border-radius:11px!important;
+ display:grid!important;place-items:center!important;
+ background:linear-gradient(145deg,#dfe4eb,#788391)!important;
+ border:1px solid #e8edf3!important;color:#12161b!important;
+ font-size:17px!important;box-shadow:0 4px 12px #cbd5e51b!important
+}
+.max-shortcuts .goal-icon,.max-shortcuts .trophy-icon,.max-shortcuts .journal-icon{
+ background:linear-gradient(145deg,#dfe4eb,#788391)!important;color:#12161b!important
+}
+.max-shortcuts b{font-size:10px!important;font-weight:760!important;letter-spacing:.1px!important;color:#f1f3f6!important}
+.max-shortcuts small{font-size:7px!important;letter-spacing:.05px!important;color:#929ba6!important;white-space:normal!important}
+.feed-section-heading{display:flex!important;align-items:end!important;justify-content:space-between!important;gap:12px!important;padding:4px 2px 0!important}
+.feed-section-heading .eyebrow,.max-card-heading .eyebrow{font-size:8px!important;letter-spacing:1.6px!important;color:#929ca9!important}
+.feed-section-heading h2,.max-card-heading h2{font-size:20px!important;line-height:1.08!important;letter-spacing:-.75px!important;font-weight:790!important;color:#f0f2f5!important;margin:5px 0 0!important}
+.feed-date{font-size:8px!important;letter-spacing:1.1px!important;color:#7d8793!important;white-space:nowrap!important}
+.max-card{background:linear-gradient(145deg,#171a1f,#101215)!important;border:1px solid #303740!important;border-radius:19px!important;box-shadow:inset 0 1px #ffffff08,0 9px 25px #0003!important}
+.max-work-card,.max-pulse-card{padding:16px!important}
+.max-card-heading{margin-bottom:13px!important}
+.max-live-pill{background:#20252b!important;border:1px solid #414954!important;color:#cbd2db!important;border-radius:99px!important;font-size:7px!important;letter-spacing:1px!important;padding:6px 9px!important}
+.max-live-pill i{background:#d1d8e1!important;box-shadow:0 0 8px #d1d8e166!important}
+.max-work-card .sectiontop{margin:16px 0 9px!important}
+.max-work-card .sectiontop h2{font-size:13px!important;color:#e9edf1!important}
+.max-work-card .task{background:#171b20!important;border:1px solid #2d333c!important;border-radius:12px!important;padding:12px!important}
+.max-work-card .priority{background:#171b20!important;border:1px solid #2d333c!important}
+.max-work-card .field{background:#0d1013!important;border-color:#343b45!important}
+.max-work-card .add,.max-work-card .save,.focusprimary{
+ background:linear-gradient(145deg,#e7ebf0,#a6afbb)!important;color:#11151a!important;
+ border:1px solid #f2f4f7!important;border-radius:10px!important
+}
+#dayProgress{background:#303740!important}
+#dayProgress i.done{background:linear-gradient(90deg,#929eac,#e8edf3)!important}
+.max-pulse-card{margin-top:0!important}
+.max-pulse-list{display:flex!important;flex-direction:column!important;gap:0!important}
+.max-pulse-list>*{border-bottom:1px solid #ffffff0d!important;padding:11px 0!important}
+.max-pulse-list>*:last-child{border-bottom:0!important}
+.max-profile-card,.max-momentum-card,.max-focus-card,.max-recap-card{padding:14px!important}
+.max-profile-card .playercard{margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:3px!important}
+.max-momentum-card .dash-overview{margin:0!important}
+.max-focus-card #focusPanel{margin:0!important;background:radial-gradient(ellipse at 100% 0%,#bfcbd91b,transparent 38%),linear-gradient(145deg,#1d2229,#111316)!important}
+.max-recap-card .card{background:#111418!important}
+nav{padding-left:12px!important;padding-right:12px!important}
+.navinner{max-width:520px!important;background:rgba(22,25,30,.97)!important;border-color:#343b45!important}
+.tab{min-height:47px!important}
+.tab.create-tab .ico{width:32px!important;height:29px!important;border-radius:9px!important;background:linear-gradient(145deg,#f1f3f6,#aab3bf 60%,#727d8a)!important;color:#11151a!important;border:1px solid #e7ebf0!important;box-shadow:0 3px 10px #dbe3ef18!important}
+@media(max-width:390px){
+ .max-shortcuts{gap:6px!important}
+ .max-shortcuts button{min-height:96px!important;border-radius:14px!important}
+ .max-shortcuts small{font-size:6.5px!important}
+ .feed-section-heading h2{font-size:18px!important}
+}
+@media(min-width:700px){
+ .max-home-shell{gap:22px!important}
+ .max-home-feed{gap:18px!important}
+}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand-lockup"><div class="brand-symbol">M</div><div class="brand-copy"><div class="logo">M<span>A</span>X</div><div class="brand-caption">PERSONAL PERFORMANCE SYSTEM</div></div></div><div class="header-meta"><span class="header-live"><i></i> SYSTEM ONLINE</span><div class="date" id="date"></div></div></header>
