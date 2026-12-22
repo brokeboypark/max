@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MAX"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg?v=chrome22"><title>MAX</title>
+<meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MAX"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg?v=chrome23"><title>MAX</title>
 <style>
 :root{color-scheme:dark;--bg:#07090f;--surface:#101521;--surface2:#151d2b;--line:#263044;--ink:#f4f7ff;--muted:#8792a7;--accent:#cbd1da;--violet:#7d8795;--blue:#8e98a7;--radius:20px}
 *{box-sizing:border-box}
@@ -939,6 +939,130 @@ nav{background:rgba(5,6,8,.97)!important;border-top:1px solid #ffffff20!importan
 .max-live-pill{background:#2a3038!important;border-color:#647080!important;color:#e8ecf2!important}
 .max-live-pill i,.live-dot{background:#d7dee8!important;box-shadow:0 0 10px #d7dee888!important}
 .shortcut-icon,.pulse-icon{background:linear-gradient(145deg,#303640,#15191e)!important;border-color:#596474!important;color:#e6eaf0!important}
+
+
+/* MAX PRODUCT DESIGN SYSTEM — unified mobile-first refinement */
+:root{
+ --bg:#070809!important;--surface:#111316!important;--surface2:#191c20!important;
+ --line:#30353d!important;--ink:#f4f5f7!important;--muted:#9299a3!important;
+ --accent:#d4d9e0!important;--violet:#929cab!important;--blue:#aeb8c6!important;
+ --radius:20px!important
+}
+*{-webkit-tap-highlight-color:transparent}
+html{background:#070809!important}
+body{
+ background:radial-gradient(ellipse at 50% -18%,rgba(180,194,214,.10),transparent 42%),#070809!important;
+ color:#f1f3f6!important;letter-spacing:-.18px!important
+}
+.app{max-width:820px!important;padding:0 18px calc(112px + env(safe-area-inset-bottom))!important}
+header{height:72px!important;border-bottom:1px solid rgba(218,225,235,.09)!important}
+.brand-symbol{width:38px!important;height:38px!important;border-radius:12px!important;background:linear-gradient(140deg,#f7f8fa 0%,#9da6b2 30%,#303640 52%,#e6eaf0 76%,#727c89 100%)!important;box-shadow:inset 0 1px 2px #fff9,0 5px 18px #d5deeb18!important}
+.brand-copy .logo{font-size:18px!important;letter-spacing:4px!important}
+.brand-copy .logo span{color:#c2cbd7!important}
+.brand-caption{font-size:7px!important;letter-spacing:1.3px!important;color:#747d89!important}
+.header-live{font-size:8px!important;letter-spacing:1.2px!important;color:#9ca5b1!important}
+.header-live i{background:#cbd3dd!important;box-shadow:0 0 9px #cbd3dd55!important}
+.date{font-size:8px!important;letter-spacing:1.3px!important;color:#818995!important}
+main{padding:22px 0 32px!important}
+.today-mast{display:block!important;padding:7px 0 18px!important;margin:0 0 18px!important;border-bottom:1px solid #ffffff12!important}
+.today-mast .eyebrow{font-size:9px!important;letter-spacing:2px!important;color:#aeb7c3!important}
+.today-mast h1{font-size:clamp(43px,12vw,62px)!important;line-height:.98!important;letter-spacing:-3.4px!important;margin:10px 0 7px!important;font-weight:850!important}
+.today-mast .sub{font-size:13px!important;color:#929aa5!important}
+.mast-chip{display:none!important}
+.today-hero{margin:0 0 14px!important}
+.questcard{
+ min-height:0!important;padding:21px!important;border-radius:22px!important;
+ background:radial-gradient(ellipse at 100% 0%,rgba(190,204,222,.13),transparent 40%),linear-gradient(145deg,#22272e,#14171b 72%)!important;
+ border:1px solid #3b424c!important;box-shadow:0 12px 32px #0005,inset 0 1px #ffffff0b!important
+}
+.questtop{gap:12px!important}
+.questtag{font-size:9px!important;letter-spacing:1.7px!important;color:#c4ccd6!important}
+.questreward{background:linear-gradient(145deg,#e7ebf0,#9ea8b5)!important;border:1px solid #f2f4f7!important;color:#111419!important;border-radius:10px!important;padding:8px 11px!important;font-size:11px!important;box-shadow:0 4px 14px #0003!important}
+.questtitle{font-size:clamp(25px,7vw,31px)!important;letter-spacing:-1.2px!important;font-weight:820!important;margin:24px 0 5px!important;line-height:1.08!important}
+.questdesc{font-size:12px!important;color:#aab1bb!important}
+.questbar{height:6px!important;background:#343a43!important;border-radius:20px!important;margin-top:21px!important}
+.questbar i{background:linear-gradient(90deg,#8d99a8,#e3e8ee)!important;border-radius:20px!important}
+.questfoot{font-size:9px!important;letter-spacing:1.1px!important;color:#a0a8b3!important}
+.playercard,.focuspanel,.questhero{
+ background:linear-gradient(145deg,#1b1f24,#111316)!important;border:1px solid #363d47!important;
+ border-radius:20px!important;box-shadow:0 10px 28px #0004,inset 0 1px #ffffff09!important
+}
+.playercard{padding:17px!important;margin:14px 0!important}
+.playeravatar{width:42px!important;height:42px!important;background:linear-gradient(145deg,#f1f3f6,#929daa)!important;color:#111419!important}
+.playeridentity .eyebrow,.playerbottom span{color:#939ca8!important}
+.playeridentity strong{color:#eef1f5!important}
+.playeremblem{background:#252a31!important;border:1px solid #596371!important;color:#dfe5ed!important}
+.missiontrack{background:#343a43!important}
+.missiontrack i{background:linear-gradient(90deg,#7e8a99,#e5e9ef)!important}
+.dash-overview{margin:18px 0!important}
+.overview-label{color:#aab2bd!important;font-size:9px!important;letter-spacing:1.7px!important}
+.overview-grid{display:flex!important;flex-direction:column!important;gap:9px!important}
+.commandgrid{gap:9px!important;margin:10px 0!important}
+.metric{min-height:78px!important;padding:14px!important;background:#121519!important;border:1px solid #303740!important;border-radius:16px!important;box-shadow:none!important}
+.metric strong{font-size:25px!important;color:#f0f2f5!important}
+.metric span{font-size:10px!important;color:#929ba6!important}
+.xpbox{margin:0!important;padding:15px!important;background:#121519!important;border:1px solid #303740!important;border-radius:16px!important}
+.xphead strong{color:#e6eaf0!important}
+.xpbar{height:6px!important;background:#343a43!important}
+.xpbar i{background:linear-gradient(90deg,#8b97a5,#e9edf2)!important}
+.xpcaption{color:#9099a5!important;font-size:9px!important}
+.focuspanel{padding:18px!important;margin:15px 0 20px!important}
+.focustag{color:#bfc7d1!important;font-size:9px!important;letter-spacing:1.7px!important}
+.focustime{font-variant-numeric:tabular-nums!important;letter-spacing:-2px!important}
+.focusmode,.focussecondary{background:#20252b!important;border:1px solid #414954!important;color:#d7dde5!important;border-radius:10px!important}
+.focusprimary,.add,.save{background:linear-gradient(145deg,#edf0f4,#aab3bf)!important;color:#111419!important;border:1px solid #f5f6f8!important;border-radius:11px!important;box-shadow:0 4px 14px #0003!important;font-weight:750!important}
+.sectiontop{margin:25px 0 11px!important}
+.sectiontop h2{font-size:15px!important;letter-spacing:-.35px!important;font-weight:760!important;color:#edf0f3!important}
+.count{font-size:8px!important;letter-spacing:1.35px!important;color:#858e9a!important}
+.card,.questboardcard,.weekstat,.max-card{background:#121519!important;border:1px solid #303740!important;border-radius:17px!important;box-shadow:none!important}
+.task{border-color:#252a31!important;padding:14px 3px!important}
+.taskname{color:#e5e8ed!important;font-size:13px!important}
+.task.done .taskname{color:#858d98!important}
+.field,.journalbox{background:#111418!important;border:1px solid #343b45!important;border-radius:11px!important;color:#f0f2f5!important}
+.field:focus,.journalbox:focus{border-color:#aeb8c5!important;box-shadow:0 0 0 3px #cbd5e51a!important}
+.addrow,.questcreate{gap:8px!important}
+nav{
+ position:fixed!important;z-index:50!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+ width:100%!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
+ background:rgba(8,9,11,.94)!important;border-top:1px solid #ffffff16!important;
+ backdrop-filter:blur(24px)!important;transform:none!important
+}
+.navinner{
+ width:min(100%,560px)!important;max-width:560px!important;margin:0 auto!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;
+ padding:5px!important;background:rgba(24,27,32,.97)!important;border:1px solid #3a414b!important;
+ border-radius:17px!important;box-shadow:0 10px 35px #0008,inset 0 1px #ffffff0b!important
+}
+.tab{
+ min-width:0!important;min-height:49px!important;padding:5px 2px!important;gap:4px!important;
+ border-radius:12px!important;background:transparent!important;color:#89919d!important;
+ font-size:8px!important;font-weight:700!important;letter-spacing:0!important
+}
+.tab .ico{font-size:18px!important;line-height:1!important}
+.tab.active{background:linear-gradient(180deg,#343a43,#242930)!important;color:#f2f4f7!important;box-shadow:inset 0 0 0 1px #697482!important}
+.tab.active .ico{filter:none!important}
+.tab.create-tab{background:transparent!important;color:#b8c1cc!important;box-shadow:none!important}
+.tab.create-tab .ico{
+ width:34px!important;height:30px!important;display:grid!important;place-items:center!important;
+ border-radius:10px!important;background:linear-gradient(145deg,#f1f3f6 0%,#aab3bf 52%,#737e8b 100%)!important;
+ color:#101317!important;font-size:22px!important;font-weight:900!important;
+ border:1px solid #e3e7ed!important;box-shadow:0 3px 12px #dbe3ef20,inset 0 1px #fff!important
+}
+.tab.create-tab.active{background:transparent!important;color:#f1f3f6!important;box-shadow:none!important}
+.tab.create-tab.active .ico{background:linear-gradient(145deg,#fff,#b8c1cc)!important}
+.toast{background:linear-gradient(145deg,#edf0f4,#aab3bf)!important;color:#111419!important}
+button{transition:transform .16s ease,filter .16s ease,background .16s ease!important}
+button:active{transform:scale(.97)!important;filter:brightness(.94)!important}
+@media(min-width:700px){
+ .app{max-width:920px!important;padding-left:30px!important;padding-right:30px!important}
+ .today-mast h1{font-size:64px!important}
+ .overview-grid{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important}
+}
+@media(max-width:390px){
+ .app{padding-left:15px!important;padding-right:15px!important}
+ .questcard{padding:18px!important}
+ .tab{font-size:7px!important}
+}
 
 </style></head>
 <body><div class="app">
