@@ -9,6 +9,17 @@
   "theme_color": "#050608",
   "description": "Your personal command centre.",
   "icons": [
-    { "src": "./icon.svg?v=max-minimal-1", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "./apple-touch-icon.png?v=max-png-1",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg?v=max-minimal-1",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
